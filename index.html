@@ -8,856 +8,5971 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
-    
+
     <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
 
     <style>
-        /* --- TEMEL AYARLAR --- */
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-        html, body { height: 100%; overflow: hidden; background: #0f172a; font-family: 'Satoshi', sans-serif; }
-        
-        #map { height: 100%; width: 100%; background-color: #1e293b; display: none; z-index: 1; }
 
-        /* GİRİŞ EKRANI */
+        /* =========================================================
+           TEMEL
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            background: #0f172a;
+            font-family: 'Satoshi', sans-serif;
+        }
+
+        #map {
+            height: 100%;
+            width: 100%;
+            background-color: #1e293b;
+            display: none;
+            z-index: 1;
+        }
+
+
+        /* =========================================================
+           GİRİŞ EKRANI
+        ========================================================= */
+
         #loginScreen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at 50% 0%, #334155 0%, #0f172a 60%, #020617 100%);
-            z-index: 5000; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; padding: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    #334155 0%,
+                    #0f172a 60%,
+                    #020617 100%
+                );
+
+            z-index: 5000;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
         }
 
         .login-container {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 40px 30px; border-radius: 22px; width: 100%; max-width: 380px;
-            text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            background: rgba(255,255,255,0.03);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            border: 1px solid rgba(255,255,255,0.08);
+            border-top: 1px solid rgba(255,255,255,0.15);
+
+            padding: 40px 30px;
+            border-radius: 22px;
+
+            width: 100%;
+            max-width: 380px;
+
+            text-align: center;
+
+            box-shadow:
+                0 25px 50px -12px rgba(0,0,0,0.5);
+
             animation: fadeIn 0.8s ease-out;
         }
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
 
-        .brand-name { font-size: 28px; font-weight: 900; color: #ffffff; margin-bottom: 4px; letter-spacing: -0.5px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
-        .brand-title { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.6); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
-        .brand-slogan { font-size: 12px; font-weight: 800; color: #ff4747; margin-bottom: 35px; text-transform: uppercase; letter-spacing: 1.5px; position: relative; display: inline-block; }
-        .brand-slogan::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 40px; height: 2px; background: rgba(255, 71, 71, 0.3); border-radius: 2px; }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand-name {
+            font-size: 28px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .brand-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .brand-slogan {
+            font-size: 12px;
+            font-weight: 800;
+            color: #ff4747;
+            margin-bottom: 35px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .brand-slogan::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            width: 40px;
+            height: 2px;
+
+            background: rgba(255,71,71,0.3);
+            border-radius: 2px;
+        }
+
+
+        /* =========================================================
+           LOGIN BUTONLARI
+        ========================================================= */
 
         .login-btn {
-            display: flex; align-items: center; justify-content: center; gap: 12px;
-            width: 100%; padding: 16px; margin-bottom: 14px;
-            border: none; border-radius: 14px; 
-            font-family: 'Satoshi', sans-serif; font-size: 15px; font-weight: 700;
-            cursor: pointer; transition: all 0.2s; position: relative; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 14px;
+
+            border: none;
+            border-radius: 14px;
+
+            font-family: 'Satoshi', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+
+            cursor: pointer;
+            transition: all 0.2s;
+
+            position: relative;
             user-select: none;
         }
-        
-        .login-btn svg, .login-btn span { pointer-events: none; }
-        .login-btn:active { transform: scale(0.96); }
 
-        .btn-guest { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.9); border: 1px solid rgba(255,255,255,0.05); }
-        .btn-user { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4); border: 1px solid rgba(255,255,255,0.1); }
-        .btn-admin { background: rgba(0, 0, 0, 0.6); color: rgba(255, 255, 255, 0.8); border: 1px solid rgba(255,255,255,0.05); }
-
-        .version-text { position: absolute; bottom: 20px; font-size: 11px; color: rgba(255,255,255,0.2); font-weight: 500; }
-
-        /* MODALS & INPUTS */
-        #authModal, .modal { 
-            display: none; 
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-            background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); 
-            z-index: 6000; 
-            align-items: center; justify-content: center; 
+        .login-btn svg,
+        .login-btn span {
+            pointer-events: none;
         }
-        
-        .auth-box, .modal-content { background: #1e293b; color: white; padding: 25px; border-radius: 20px; width: 90%; max-width: 350px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
-        .auth-input, .modal-content input, .modal-content select { width: 100%; padding: 14px; margin-bottom: 15px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 10px; font-size: 16px; outline: none; font-family: 'Satoshi', sans-serif;}
-        
-        .modal-buttons { display: flex; gap: 10px; margin-top: 10px; }
-        .btn-save { background: #2563eb; color: white; flex: 1; padding: 12px; border:none; border-radius:10px; font-weight:bold; cursor:pointer;}
-        .btn-cancel { background: rgba(255,255,255,0.1); color: white; flex: 1; padding: 12px; border:none; border-radius:10px; font-weight:bold; cursor:pointer;}
-        .btn-delete { background: #ef4444; color: white; flex: 1; padding: 12px; border:none; border-radius:10px; font-weight:bold; cursor:pointer;}
-        .error-msg { color: #ff4747; font-size: 14px; margin-bottom: 15px; display: none; text-align: center; font-weight: 600; }
 
-        /* --- YENİ SEARCH & FOCUS WRAPPER --- */
+        .login-btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-guest {
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.9);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .btn-user {
+            background:
+                linear-gradient(
+                    135deg,
+                    #3b82f6 0%,
+                    #2563eb 100%
+                );
+
+            color: white;
+
+            box-shadow:
+                0 4px 20px rgba(37,99,235,0.4);
+
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-admin {
+            background: rgba(0,0,0,0.6);
+            color: rgba(255,255,255,0.8);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .version-text {
+            position: absolute;
+            bottom: 20px;
+
+            font-size: 11px;
+            color: rgba(255,255,255,0.2);
+            font-weight: 500;
+        }
+
+
+        /* =========================================================
+           MODALLAR
+        ========================================================= */
+
+        #authModal,
+        .modal {
+            display: none;
+
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: rgba(0,0,0,0.85);
+
+            backdrop-filter: blur(8px);
+
+            z-index: 6000;
+
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-box,
+        .modal-content {
+            background: #1e293b;
+            color: white;
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            width: 90%;
+            max-width: 350px;
+
+            border: 1px solid rgba(255,255,255,0.1);
+
+            box-shadow:
+                0 20px 60px rgba(0,0,0,0.6);
+        }
+
+        .auth-input,
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+
+            padding: 14px;
+            margin-bottom: 15px;
+
+            background: rgba(0,0,0,0.3);
+
+            border: 1px solid rgba(255,255,255,0.1);
+
+            color: white;
+
+            border-radius: 10px;
+
+            font-size: 16px;
+
+            outline: none;
+
+            font-family: 'Satoshi', sans-serif;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-save {
+            background: #2563eb;
+            color: white;
+
+            flex: 1;
+
+            padding: 12px;
+
+            border: none;
+            border-radius: 10px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .btn-cancel {
+            background: rgba(255,255,255,0.1);
+            color: white;
+
+            flex: 1;
+
+            padding: 12px;
+
+            border: none;
+            border-radius: 10px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+
+            flex: 1;
+
+            padding: 12px;
+
+            border: none;
+            border-radius: 10px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .error-msg {
+            color: #ff4747;
+
+            font-size: 14px;
+
+            margin-bottom: 15px;
+
+            display: none;
+
+            text-align: center;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================================================
+           SEARCH
+        ========================================================= */
+
         .search-wrapper {
-            position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
-            z-index: 500; display: none; /* JS ile açılacak */
-            align-items: center; gap: 8px;
+            position: absolute;
+
+            top: 20px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            z-index: 500;
+
+            display: none;
+
+            align-items: center;
+
+            gap: 8px;
+
             width: auto;
         }
 
-        /* KONUM BUTONU */
         .locate-btn {
-            width: 40px; height: 40px; border-radius: 50%; border: none;
-            background: rgba(30, 41, 59, 0.9); color: rgba(255,255,255,0.8); cursor: pointer;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3); backdrop-filter: blur(5px);
-            display: flex; align-items: center; justify-content: center;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 40px;
+            height: 40px;
+
+            border-radius: 50%;
+
+            border: none;
+
+            background:
+                rgba(30,41,59,0.9);
+
+            color:
+                rgba(255,255,255,0.8);
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.3);
+
+            backdrop-filter:
+                blur(5px);
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            transition:
+                all 0.25s
+                cubic-bezier(0.4,0,0.2,1);
+
             flex-shrink: 0;
         }
-        .locate-btn:active { transform: scale(0.88); }
-        .locate-btn.locating {
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-            color: white;
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3), 0 8px 20px rgba(37, 99, 235, 0.5);
-            animation: locatePulse 2s infinite;
-        }
-        @keyframes locatePulse {
-            0%, 100% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3), 0 8px 20px rgba(37,99,235,0.5); }
-            50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.15), 0 8px 20px rgba(37,99,235,0.5); }
+
+        .locate-btn:active {
+            transform: scale(0.88);
         }
 
-        .search-box { 
-            width: 200px; padding: 10px 20px; border-radius: 30px; border: none; 
-            background: rgba(30, 41, 59, 0.9); color: white; backdrop-filter: blur(5px); 
-            text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
-            font-family: 'Satoshi', sans-serif; font-size: 14px; outline: none;
+        .locate-btn.locating {
+            background:
+                linear-gradient(
+                    135deg,
+                    #3b82f6 0%,
+                    #2563eb 100%
+                );
+
+            color: white;
+
+            box-shadow:
+                0 0 0 4px rgba(59,130,246,0.3),
+                0 8px 20px rgba(37,99,235,0.5);
+
+            animation:
+                locatePulse 2s infinite;
+        }
+
+        @keyframes locatePulse {
+
+            0%,
+            100% {
+                box-shadow:
+                    0 0 0 4px rgba(59,130,246,0.3),
+                    0 8px 20px rgba(37,99,235,0.5);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 0 8px rgba(59,130,246,0.15),
+                    0 8px 20px rgba(37,99,235,0.5);
+            }
+        }
+
+        .search-box {
+            width: 200px;
+
+            padding: 10px 20px;
+
+            border-radius: 30px;
+
+            border: none;
+
+            background:
+                rgba(30,41,59,0.9);
+
+            color: white;
+
+            backdrop-filter:
+                blur(5px);
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.3);
+
+            font-family:
+                'Satoshi',
+                sans-serif;
+
+            font-size: 14px;
+
+            outline: none;
         }
 
         .focus-btn {
-            width: 40px; height: 40px; border-radius: 50%; border: none;
-            background: rgba(30, 41, 59, 0.9); color: white; cursor: pointer;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3); backdrop-filter: blur(5px);
-            display: flex; align-items: center; justify-content: center;
+            width: 40px;
+            height: 40px;
+
+            border-radius: 50%;
+
+            border: none;
+
+            background:
+                rgba(30,41,59,0.9);
+
+            color: white;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.3);
+
+            backdrop-filter:
+                blur(5px);
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
             transition: all 0.2s;
         }
-        .focus-btn:active { transform: scale(0.9); }
-        .focus-btn.active-focus { background: #f59e0b; color: black; box-shadow: 0 0 15px rgba(245, 158, 11, 0.5); }
-        /* ---------------------------------- */
 
-        .action-btn { position: absolute; right: 20px; width: 48px; height: 48px; border-radius: 14px; border: none; cursor: pointer; z-index: 500; box-shadow: 0 8px 20px rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; color: white; transition: all 0.2s; }
-        .action-btn:active { transform: scale(0.95); }
-        .action-btn svg { width: 24px; height: 24px; fill: currentColor; pointer-events: none; }
-        
-        #addMarkerBtn { top: 20px; background: #2563eb; }
-        #addMarkerBtn.active { background: #ef4444; }
-        #lockBtn { top: 80px; background: #475569; }
-        #lockBtn.unlocked { background: #ef4444; }
-        #exportBtn { top: 140px; background: #16a34a; }
-
-        /* MARKER STİLLERİ */
-        .custom-div-icon { background: transparent; border: none; }
-        .pin-wrapper { position: relative; width: 50px; height: 60px; pointer-events: none; will-change: transform; } 
-        
-        .pin-marker { 
-            position: absolute; width: 34px; height: 34px; 
-            background: #2563eb; border-radius: 50% 50% 50% 0; 
-            left: 8px; top: 0; border: 3px solid white; 
-            transform: rotate(-45deg); 
-            transition: background 0.2s; 
-            pointer-events: auto; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2); 
-        }
-        .pin-marker::after { content: ''; position: absolute; width: 14px; height: 14px; background: white; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
-        
-        .pin-number { 
-            position: absolute; top: -28px; left: 50%; transform: translateX(-50%); 
-            color: #1e293b; font-weight: 800; font-size: 13px; 
-            background: white; padding: 2px 8px; border-radius: 6px; 
-            white-space: nowrap; box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+        .focus-btn:active {
+            transform: scale(0.9);
         }
 
-        .pin-marker.active { background: #ef4444 !important; z-index: 1000; }
-        .pin-marker.active + .pin-number { background: #ef4444 !important; color: white; top: -36px; z-index: 1000; }
-        .pin-marker.yarim { background: #facc15 !important; border-color: #fef08a !important; }
-        .pin-marker.yarim + .pin-number { border: 2px solid #facc15; }
+        .focus-btn.active-focus {
+            background: #f59e0b;
+            color: black;
 
-        @keyframes bounceAction { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        .bounce-anim { animation: bounceAction 1s infinite ease-in-out; }
+            box-shadow:
+                0 0 15px rgba(245,158,11,0.5);
+        }
 
-        /* Cluster Stilleri */
-        .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background-color: rgba(37, 99, 235, 0.8) !important; }
-        .marker-cluster div { background-color: rgba(37, 99, 235, 0.95) !important; color: white !important; font-weight: 800; }
-        
-        .map-edit-active { border: 4px solid #ef4444; box-sizing: border-box; }
-        .leaflet-marker-draggable { cursor: move !important; }
 
-        /* Navigasyon Paneli */
+        /* =========================================================
+           ACTION BUTONLARI
+        ========================================================= */
+
+        .action-btn {
+            position: absolute;
+
+            right: 20px;
+
+            width: 48px;
+            height: 48px;
+
+            border-radius: 14px;
+
+            border: none;
+
+            cursor: pointer;
+
+            z-index: 500;
+
+            box-shadow:
+                0 8px 20px rgba(0,0,0,0.4);
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+
+            transition: all 0.2s;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .action-btn svg {
+            width: 24px;
+            height: 24px;
+
+            fill: currentColor;
+
+            pointer-events: none;
+        }
+
+        #addMarkerBtn {
+            top: 20px;
+            background: #2563eb;
+        }
+
+        #addMarkerBtn.active {
+            background: #ef4444;
+        }
+
+        #lockBtn {
+            top: 80px;
+            background: #475569;
+        }
+
+        #lockBtn.unlocked {
+            background: #ef4444;
+        }
+
+        #exportBtn {
+            top: 140px;
+            background: #16a34a;
+        }
+
+
+        /* =========================================================
+           MARKERLAR
+        ========================================================= */
+
+        .custom-div-icon {
+            background: transparent;
+            border: none;
+        }
+
+        .pin-wrapper {
+            position: relative;
+
+            width: 50px;
+            height: 60px;
+
+            pointer-events: none;
+
+            will-change: transform;
+        }
+
+        .pin-marker {
+            position: absolute;
+
+            width: 34px;
+            height: 34px;
+
+            background: #2563eb;
+
+            border-radius:
+                50% 50% 50% 0;
+
+            left: 8px;
+            top: 0;
+
+            border: 3px solid white;
+
+            transform: rotate(-45deg);
+
+            transition:
+                background 0.2s;
+
+            pointer-events: auto;
+
+            box-shadow:
+                0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .pin-marker::after {
+            content: '';
+
+            position: absolute;
+
+            width: 14px;
+            height: 14px;
+
+            background: white;
+
+            border-radius: 50%;
+
+            top: 50%;
+            left: 50%;
+
+            transform:
+                translate(-50%,-50%);
+        }
+
+        .pin-number {
+            position: absolute;
+
+            top: -28px;
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            color: #1e293b;
+
+            font-weight: 800;
+
+            font-size: 13px;
+
+            background: white;
+
+            padding: 2px 8px;
+
+            border-radius: 6px;
+
+            white-space: nowrap;
+
+            box-shadow:
+                0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .pin-marker.active {
+            background: #ef4444 !important;
+            z-index: 1000;
+        }
+
+        .pin-marker.active + .pin-number {
+            background: #ef4444 !important;
+            color: white;
+
+            top: -36px;
+
+            z-index: 1000;
+        }
+
+        .pin-marker.yarim {
+            background: #facc15 !important;
+            border-color: #fef08a !important;
+        }
+
+        .pin-marker.yarim + .pin-number {
+            border: 2px solid #facc15;
+        }
+
+        @keyframes bounceAction {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .bounce-anim {
+            animation:
+                bounceAction 1s infinite ease-in-out;
+        }
+
+
+        /* =========================================================
+           CLUSTER
+        ========================================================= */
+
+        .marker-cluster-small,
+        .marker-cluster-medium,
+        .marker-cluster-large {
+            background-color:
+                rgba(37,99,235,0.8) !important;
+        }
+
+        .marker-cluster div {
+            background-color:
+                rgba(37,99,235,0.95) !important;
+
+            color: white !important;
+
+            font-weight: 800;
+        }
+
+        .map-edit-active {
+            border: 4px solid #ef4444;
+            box-sizing: border-box;
+        }
+
+        .leaflet-marker-draggable {
+            cursor: move !important;
+        }
+
+
+        /* =========================================================
+           İSTİF BİLGİ KARTI
+        ========================================================= */
+
+        #stackInfoCard {
+
+            position: fixed;
+
+            top: 50%;
+            right: 24px;
+
+            width: 370px;
+
+            transform:
+                translate(30px,-50%)
+                scale(0.96);
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            z-index: 2500;
+
+            transition:
+                opacity 0.28s ease,
+                transform 0.38s
+                cubic-bezier(
+                    0.2,
+                    0.8,
+                    0.2,
+                    1
+                );
+        }
+
+        #stackInfoCard.active {
+
+            opacity: 1;
+
+            transform:
+                translate(0,-50%)
+                scale(1);
+
+            pointer-events: auto;
+        }
+
+        .stack-card-inner {
+
+            position: relative;
+
+            padding: 24px;
+
+            border-radius: 24px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(15,23,42,0.86),
+                    rgba(30,41,59,0.72)
+                );
+
+            border:
+                1px solid
+                rgba(255,255,255,0.16);
+
+            backdrop-filter:
+                blur(18px);
+
+            -webkit-backdrop-filter:
+                blur(18px);
+
+            box-shadow:
+                0 30px 70px rgba(0,0,0,0.55),
+
+                inset 0 1px 0
+                rgba(255,255,255,0.10);
+
+            overflow: hidden;
+        }
+
+        .stack-card-inner::before {
+
+            content: '';
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            right: -100px;
+            top: -100px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(59,130,246,0.20),
+                    transparent 70%
+                );
+
+            pointer-events: none;
+        }
+
+        .stack-card-header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                flex-start;
+
+            gap: 12px;
+
+            margin-bottom: 20px;
+        }
+
+        .stack-card-no {
+
+            font-size: 30px;
+
+            line-height: 1;
+
+            font-weight: 900;
+
+            color: white;
+
+            letter-spacing: -1px;
+        }
+
+        .stack-card-caption {
+
+            margin-top: 5px;
+
+            font-size: 10px;
+
+            letter-spacing: 1.7px;
+
+            color:
+                rgba(255,255,255,0.45);
+
+            text-transform: uppercase;
+        }
+
+        .stack-status {
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 7px 10px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            background:
+                rgba(74,222,128,0.10);
+
+            color:
+                #86efac;
+
+            border:
+                1px solid
+                rgba(74,222,128,0.20);
+        }
+
+        .stack-status-dot {
+
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #4ade80;
+
+            box-shadow:
+                0 0 9px #4ade80;
+        }
+
+        .stack-product {
+
+            padding: 15px;
+
+            border-radius: 15px;
+
+            background:
+                rgba(255,255,255,0.055);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.06);
+
+            margin-bottom: 12px;
+        }
+
+        .stack-label {
+
+            display: block;
+
+            margin-bottom: 5px;
+
+            font-size: 9px;
+
+            color:
+                rgba(255,255,255,0.42);
+
+            letter-spacing: 1.3px;
+
+            text-transform: uppercase;
+        }
+
+        .stack-product-value {
+
+            font-size: 16px;
+
+            line-height: 1.35;
+
+            font-weight: 800;
+
+            color: white;
+        }
+
+        .stack-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 9px;
+
+            margin-bottom: 12px;
+        }
+
+        .stack-stat {
+
+            padding: 13px;
+
+            border-radius: 14px;
+
+            background:
+                rgba(0,0,0,0.16);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.055);
+        }
+
+        .stack-stat-value {
+
+            font-size: 17px;
+
+            line-height: 1.2;
+
+            font-weight: 800;
+
+            color: white;
+        }
+
+        .stack-info-row {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 9px;
+
+            margin-bottom: 14px;
+        }
+
+        .stack-small-info {
+
+            padding:
+                11px 12px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(255,255,255,0.035);
+        }
+
+        .stack-small-value {
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color:
+                rgba(255,255,255,0.85);
+
+            line-height: 1.3;
+        }
+
+        .stack-nav-distance {
+
+            display: none;
+
+            text-align: center;
+
+            padding: 10px;
+
+            margin-bottom: 10px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(37,99,235,0.12);
+
+            border:
+                1px solid
+                rgba(59,130,246,0.20);
+
+            color:
+                #93c5fd;
+
+            font-size: 13px;
+
+            font-weight: 800;
+        }
+
+        .stack-nav-distance.active {
+            display: block;
+        }
+
+        .stack-go-btn {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #1d4ed8
+                );
+
+            color: white;
+
+            font-family:
+                'Satoshi',
+                sans-serif;
+
+            font-size: 15px;
+
+            font-weight: 900;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            box-shadow:
+                0 8px 24px
+                rgba(37,99,235,0.25);
+        }
+
+        .stack-go-btn:active {
+            transform: scale(0.98);
+        }
+
+        .stack-go-btn svg {
+
+            width: 20px;
+            height: 20px;
+
+            fill: currentColor;
+        }
+
+        .stack-stop-btn {
+
+            width: 100%;
+
+            padding: 13px;
+
+            margin-top: 8px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background:
+                rgba(245,158,11,0.13);
+
+            border:
+                1px solid
+                rgba(245,158,11,0.25);
+
+            color:
+                #fbbf24;
+
+            font-family:
+                'Satoshi',
+                sans-serif;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            display: none;
+        }
+
+        .stack-close {
+
+            position: absolute;
+
+            top: 12px;
+            right: 12px;
+
+            width: 30px;
+            height: 30px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.10);
+
+            background:
+                rgba(0,0,0,0.18);
+
+            color:
+                rgba(255,255,255,0.65);
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+
+            z-index: 3;
+        }
+
+        .stack-close:active {
+            transform: scale(0.9);
+        }
+
+
+        /* =========================================================
+           NAV PANEL
+        ========================================================= */
+
         #bottomNavPanel {
-            position: fixed; bottom: -350px; left: 0; width: 100%;
-            background: rgba(30, 41, 59, 0.96); backdrop-filter: blur(10px); z-index: 2000;
-            border-top-left-radius: 24px; border-top-right-radius: 24px;
-            box-shadow: 0 -10px 40px rgba(0,0,0,0.5); border-top: 1px solid rgba(255,255,255,0.1);
-            padding: 25px; transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex; flex-direction: column; gap: 12px;
-            padding-bottom: 40px; /* iPhone safe area */
+
+            position: fixed;
+
+            bottom: -350px;
+
+            left: 0;
+
+            width: 100%;
+
+            background:
+                rgba(30,41,59,0.96);
+
+            backdrop-filter:
+                blur(10px);
+
+            z-index: 2000;
+
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+
+            box-shadow:
+                0 -10px 40px
+                rgba(0,0,0,0.5);
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.1);
+
+            padding: 25px;
+
+            transition:
+                bottom 0.3s
+                cubic-bezier(
+                    0.4,
+                    0,
+                    0.2,
+                    1
+                );
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+            padding-bottom: 40px;
         }
-        #bottomNavPanel.active { bottom: 0; }
-        
-        .nav-info-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-        .nav-title { font-size: 20px; font-weight: 800; color: white; }
-        .nav-subtitle { font-size: 14px; color: #94a3b8; }
-        .nav-distance { font-size: 24px; font-weight: 900; color: #3b82f6; }
-        
-        .btn-start-nav { background: #2563eb; color: white; border: none; padding: 16px; border-radius: 14px; font-size: 16px; font-weight: 800; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; }
-        .btn-stop-nav { background: #f59e0b; color: white; border: none; padding: 16px; border-radius: 14px; font-size: 16px; font-weight: 800; cursor: pointer; width: 100%; display: none; }
-        .btn-delete-nav { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 16px; border-radius: 14px; font-size: 16px; font-weight: 800; cursor: pointer; width: 100%; display: none; }
-        
-        /* Yeni Yönetici Yıl Düzenleme Butonu */
-        .btn-edit-year { background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); padding: 16px; border-radius: 14px; font-size: 16px; font-weight: 800; cursor: pointer; width: 100%; display: none; }
+
+        #bottomNavPanel.active {
+            bottom: 0;
+        }
+
+        .nav-info-row {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 5px;
+        }
+
+        .nav-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .nav-subtitle {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .nav-distance {
+            font-size: 24px;
+            font-weight: 900;
+            color: #3b82f6;
+        }
+
+        .btn-start-nav {
+
+            background: #2563eb;
+
+            color: white;
+
+            border: none;
+
+            padding: 16px;
+
+            border-radius: 14px;
+
+            font-size: 16px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            width: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+        }
+
+        .btn-stop-nav {
+
+            background: #f59e0b;
+
+            color: white;
+
+            border: none;
+
+            padding: 16px;
+
+            border-radius: 14px;
+
+            font-size: 16px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            width: 100%;
+
+            display: none;
+        }
+
+        .btn-delete-nav {
+
+            background:
+                rgba(239,68,68,0.15);
+
+            color: #ef4444;
+
+            border:
+                1px solid
+                rgba(239,68,68,0.3);
+
+            padding: 16px;
+
+            border-radius: 14px;
+
+            font-size: 16px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            width: 100%;
+
+            display: none;
+        }
+
+        .btn-edit-year {
+
+            background:
+                rgba(59,130,246,0.15);
+
+            color: #3b82f6;
+
+            border:
+                1px solid
+                rgba(59,130,246,0.3);
+
+            padding: 16px;
+
+            border-radius: 14px;
+
+            font-size: 16px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            width: 100%;
+
+            display: none;
+        }
+
+
+        /* =========================================================
+           KONUM
+        ========================================================= */
 
         .user-location-marker {
-            width: 20px; height: 20px; background: #3b82f6; 
-            border: 3px solid white; border-radius: 50%;
-            box-shadow: 0 0 0 10px rgba(59, 130, 246, 0.3);
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); } 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); } }
 
-        #versionTag { position: absolute; bottom: 5px; left: 5px; color: rgba(255,255,255,0.15); font-size: 10px; z-index: 9999; pointer-events: none;}
+            width: 20px;
+            height: 20px;
+
+            background: #3b82f6;
+
+            border: 3px solid white;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 0 10px
+                rgba(59,130,246,0.3);
+
+            animation:
+                pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0% {
+                box-shadow:
+                    0 0 0 0
+                    rgba(59,130,246,0.4);
+            }
+
+            70% {
+                box-shadow:
+                    0 0 0 15px
+                    rgba(59,130,246,0);
+            }
+
+            100% {
+                box-shadow:
+                    0 0 0 0
+                    rgba(59,130,246,0);
+            }
+        }
+
+        #versionTag {
+
+            position: absolute;
+
+            bottom: 5px;
+            left: 5px;
+
+            color:
+                rgba(255,255,255,0.15);
+
+            font-size: 10px;
+
+            z-index: 9999;
+
+            pointer-events: none;
+        }
+
+
+        /* =========================================================
+           MOBİL
+        ========================================================= */
+
+        @media (max-width: 700px) {
+
+            .search-wrapper {
+                top: 14px;
+                gap: 6px;
+            }
+
+            .search-box {
+                width: 170px;
+                padding:
+                    10px 14px;
+            }
+
+            #stackInfoCard {
+
+                top: auto;
+
+                left: 12px;
+                right: 12px;
+
+                bottom: 14px;
+
+                width: auto;
+
+                transform:
+                    translateY(30px)
+                    scale(0.97);
+            }
+
+            #stackInfoCard.active {
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+
+            .stack-card-inner {
+
+                padding: 20px;
+
+                border-radius: 22px;
+            }
+
+            .stack-card-no {
+                font-size: 27px;
+            }
+
+            .stack-product-value {
+                font-size: 15px;
+            }
+
+            .stack-stat-value {
+                font-size: 16px;
+            }
+
+            .stack-go-btn {
+                padding: 13px;
+            }
+
+            /*
+             * Mobilde kart açıkken alt navigasyon panelini
+             * ayrıca göstermiyoruz.
+             */
+            #bottomNavPanel {
+                display: none !important;
+            }
+
+            .action-btn {
+                right: 14px;
+            }
+        }
+
     </style>
 </head>
+
 <body>
 
-<div id="versionTag">v6.5 Canlı Konum Takibi Eklentisi</div>
-
-<div id="loginScreen">
-    <div class="login-container">
-        <div class="brand-name">ÖZKAN KANBUR</div>
-        <div class="brand-title">ORMAN ENDÜSTRİ MÜHENDİSİ</div>
-        <div class="brand-slogan">TÜRK MÜHENDİSLİĞİNİN DİJİTAL GÜCÜ</div>
-        
-        <button id="btnGuest" class="login-btn btn-guest">
-            <svg style="width:20px; height:20px; fill:currentColor" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM6 18c0-2.66 5.33-4 8-4s8 1.34 8 4v2H6v-2z" fill-opacity="0.7"/></svg>
-            <span>Misafir Olarak Devam Et</span>
-        </button>
-        <button id="btnUser" class="login-btn btn-user">
-            <svg style="width:20px; height:20px; fill:currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-            <span>Kullanıcı Girişi Yap</span>
-        </button>
-        <button id="btnAdmin" class="login-btn btn-admin">
-            <svg style="width:20px; height:20px; fill:currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.2v3.5c0 .7-.6 1.3-1.2 1.3H9.2c-.6 0-1.2-.6-1.2-1.2v-3.5c0-.7.6-1.3 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7zm0 1c-.8 0-1.5.7-1.5 1.5V11h3V9.5c0-.8-.7-1.5-1.5-1.5z"/></svg>
-            <span>Yönetici Girişi Yap</span>
-        </button>
-        <div class="version-text">v6.5 — Canlı Konum Takibi Eklendi</div>
+    <div id="versionTag">
+        v7.0 İstif Bilgi Kartı
     </div>
-</div>
 
-<div id="authModal">
-    <div class="auth-box">
-        <h2 id="authTitle" style="margin-bottom:20px; font-weight:800;">Giriş Yap</h2>
-        <input type="text" id="authUsername" class="auth-input" placeholder="Kullanıcı Adı" autocapitalize="none">
-        <input type="password" id="authPassword" class="auth-input" placeholder="Şifre">
-        <div id="authError" class="error-msg">Hatalı kullanıcı adı veya şifre!</div>
-        <div class="modal-buttons">
-            <button id="btnAuthCancel" class="btn-cancel">İptal</button>
-            <button id="btnAuthLogin" class="btn-save">Giriş</button>
-        </div>
-    </div>
-</div>
 
-<div id="searchWrapper" class="search-wrapper">
-    <button id="locateBtn" class="locate-btn" title="Konumumu Göster">
-        <svg style="width:20px; height:20px; fill:currentColor" viewBox="0 0 24 24">
-            <path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
-        </svg>
-    </button>
-    <input type="text" id="searchInput" class="search-box" placeholder="Numara Ara..." inputmode="decimal" pattern="[0-9.]*" lang="en-US">
-    <button id="focusBtn" class="focus-btn" title="Sadece Bunu Göster">
-        <svg style="width:20px; height:20px; fill:currentColor" viewBox="0 0 24 24">
-            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
-        </svg>
-    </button>
-</div>
+    <!-- =========================================================
+         LOGIN
+    ========================================================= -->
 
-<button id="addMarkerBtn" class="action-btn" title="Yeni Ekle">
-    <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-</button>
-<button id="lockBtn" class="action-btn" title="Düzenleme Kilidi">
-    <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
-</button>
-<button id="exportBtn" class="action-btn" title="Excel'e Aktar">
-    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-3H8v3H6V8h2v2h1V8h2v8zm5-1.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zm-3-3v1.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V11c0-1.66-1.34-3-3-3s-3 1.34-3 3v3h1.5v-3c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v1.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5V11h1.5v2.5z"/></svg>
-</button>
+    <div id="loginScreen">
 
-<div id="bottomNavPanel">
-    <div class="nav-info-row">
-        <div>
-            <div id="navTargetTitle" class="nav-title">İstif No: --</div>
-            <div class="nav-subtitle">Seçili Hedef</div>
-        </div>
-        <div id="navDistance" class="nav-distance">-- m</div>
-    </div>
-    
-    <button id="btnStartNav" class="btn-start-nav">
-        <svg style="width:24px;height:24px;fill:white" viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
-        İstife Git (Başlat)
-    </button>
-    <button id="btnStopNav" class="btn-stop-nav">Navigasyonu Bitir</button>
-    <button id="btnPanelEditYear" class="btn-edit-year">Yıl Bilgisini Düzenle</button>
-    <button id="btnPanelDelete" class="btn-delete-nav">Bu İstifi Sil</button>
-</div>
+        <div class="login-container">
 
-<div id="addModal" class="modal">
-    <div class="modal-content">
-        <h2 style="color: #3b82f6; margin-bottom:20px; font-weight:800;">İstif Detayları</h2>
-        <div style="margin-bottom: 15px; text-align: left;">
-            <label style="color: rgba(255,255,255,0.5); font-size: 12px; font-weight: 700; margin-bottom: 5px; display: block;">İSTİF YILI</label>
-            <div style="position: relative;">
-                <select id="markerYear" style="width: 100%; padding: 14px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 10px; font-size: 16px; outline: none; font-family: 'Satoshi', sans-serif; appearance: none; cursor: pointer;">
-                    <option value="2026">2026 (Aktif)</option>
-                    <option value="2025">2025 (Devir)</option>
-                </select>
-                <div style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); pointer-events: none; color: rgba(255,255,255,0.5);">▼</div>
+            <div class="brand-name">
+                ÖZKAN KANBUR
             </div>
-        </div>
-        <div style="text-align: left;">
-            <label style="color: rgba(255,255,255,0.5); font-size: 12px; font-weight: 700; margin-bottom: 5px; display: block;">İSTİF NUMARASI</label>
-            <input type="text" id="markerNumber" placeholder="Örn: 250" autocomplete="off" inputmode="decimal" pattern="[0-9.]*" lang="en-US" style="margin-bottom: 0;">
-        </div>
-        <div class="modal-buttons" style="margin-top: 20px;">
-            <button class="btn-cancel" id="btnAddCancel">İptal</button>
-            <button class="btn-save" id="btnAddSave">Kaydet</button>
-        </div>
-    </div>
-</div>
 
-<div id="editYearModal" class="modal">
-    <div class="modal-content">
-        <h2 style="color: #3b82f6; margin-bottom:20px; font-weight:800;">İstif Yılını Düzenle</h2>
-        <div style="margin-bottom: 15px; text-align: left;">
-            <label style="color: rgba(255,255,255,0.5); font-size: 12px; font-weight: 700; margin-bottom: 5px; display: block;">YENİ İSTİF YILI</label>
-            <div style="position: relative;">
-                <select id="editMarkerYear" style="width: 100%; padding: 14px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 10px; font-size: 16px; outline: none; font-family: 'Satoshi', sans-serif; appearance: none; cursor: pointer;">
-                    <option value="2026">2026 (Aktif)</option>
-                    <option value="2025">2025 (Devir)</option>
-                </select>
-                <div style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); pointer-events: none; color: rgba(255,255,255,0.5);">▼</div>
+            <div class="brand-title">
+                ORMAN ENDÜSTRİ MÜHENDİSİ
             </div>
+
+            <div class="brand-slogan">
+                TÜRK MÜHENDİSLİĞİNİN DİJİTAL GÜCÜ
+            </div>
+
+
+            <button
+                id="btnGuest"
+                class="login-btn btn-guest">
+
+                <svg
+                    style="width:20px;height:20px;fill:currentColor"
+                    viewBox="0 0 24 24">
+
+                    <path
+                        d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM6 18c0-2.66 5.33-4 8-4s8 1.34 8 4v2H6v-2z"
+                        fill-opacity="0.7"/>
+
+                </svg>
+
+                <span>
+                    Misafir Olarak Devam Et
+                </span>
+
+            </button>
+
+
+            <button
+                id="btnUser"
+                class="login-btn btn-user">
+
+                <svg
+                    style="width:20px;height:20px;fill:currentColor"
+                    viewBox="0 0 24 24">
+
+                    <path
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+
+                </svg>
+
+                <span>
+                    Kullanıcı Girişi Yap
+                </span>
+
+            </button>
+
+
+            <button
+                id="btnAdmin"
+                class="login-btn btn-admin">
+
+                <svg
+                    style="width:20px;height:20px;fill:currentColor"
+                    viewBox="0 0 24 24">
+
+                    <path
+                        d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.2v3.5c0 .7-.6 1.3-1.2 1.3H9.2c-.6 0-1.2-.6-1.2-1.2v-3.5c0-.7.6-1.3 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7zm0 1c-.8 0-1.5.7-1.5 1.5V11h3V9.5c0-.8-.7-1.5-1.5-1.5z"/>
+
+                </svg>
+
+                <span>
+                    Yönetici Girişi Yap
+                </span>
+
+            </button>
+
+
+            <div class="version-text">
+                v7.0 — İstif Bilgi Kartı
+            </div>
+
         </div>
-        <div class="modal-buttons" style="margin-top: 20px;">
-            <button class="btn-cancel" id="btnEditYearCancel">İptal</button>
-            <button class="btn-save" id="btnEditYearSave">Güncelle</button>
-        </div>
+
     </div>
-</div>
 
-<div id="deleteModal" class="modal">
-    <div class="modal-content">
-        <h2 style="color: #ef4444; margin-bottom:20px; font-weight:800;">İstif Sil</h2>
-        <p style="margin-bottom: 20px; color: rgba(255,255,255,0.7);">Bu istifi silmek istediğinize emin misiniz?</p>
-        <div class="modal-buttons">
-            <button class="btn-cancel" id="btnDeleteCancel">İptal</button>
-            <button class="btn-delete" id="btnDeleteConfirm">Sil</button>
+
+    <!-- =========================================================
+         AUTH MODAL
+    ========================================================= -->
+
+    <div id="authModal">
+
+        <div class="auth-box">
+
+            <h2
+                id="authTitle"
+                style="
+                    margin-bottom:20px;
+                    font-weight:800;
+                ">
+
+                Giriş Yap
+
+            </h2>
+
+            <input
+                type="text"
+                id="authUsername"
+                class="auth-input"
+                placeholder="Kullanıcı Adı"
+                autocapitalize="none">
+
+            <input
+                type="password"
+                id="authPassword"
+                class="auth-input"
+                placeholder="Şifre">
+
+            <div
+                id="authError"
+                class="error-msg">
+
+                Hatalı kullanıcı adı veya şifre!
+
+            </div>
+
+            <div class="modal-buttons">
+
+                <button
+                    id="btnAuthCancel"
+                    class="btn-cancel">
+
+                    İptal
+
+                </button>
+
+                <button
+                    id="btnAuthLogin"
+                    class="btn-save">
+
+                    Giriş
+
+                </button>
+
+            </div>
+
         </div>
+
     </div>
-</div>
 
-<div id="map"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+    <!-- =========================================================
+         SEARCH
+    ========================================================= -->
 
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getDatabase, ref, push, onChildAdded, onChildChanged, onChildRemoved, remove, update, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+    <div
+        id="searchWrapper"
+        class="search-wrapper">
 
-    window.onerror = function(msg) { if (msg.includes("maxZoom") || msg.includes("_latLngToNewLayerPoint")) return false; };
+        <button
+            id="locateBtn"
+            class="locate-btn"
+            title="Konumumu Göster">
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyBALVTNtwpBZEB4t8fhb7_I3nZJZzrnJU4",
-        authDomain: "appharita.firebaseapp.com",
-        databaseURL: "https://appharita-default-rtdb.firebaseio.com", 
-        projectId: "appharita",
-        storageBucket: "appharita.firebasestorage.app",
-        messagingSenderId: "825896245452",
-        appId: "1:825896245452:web:15ae33b66df6446d708a69",
-        measurementId: "G-3GS17644DL"
-    };
+            <svg
+                style="width:20px;height:20px;fill:currentColor"
+                viewBox="0 0 24 24">
 
-    let app, db, pointsRef;
-    try {
-        app = initializeApp(firebaseConfig);
-        db = getDatabase(app);
-        pointsRef = ref(db, "points"); 
-    } catch (e) { alert("Firebase Hatası: " + e.message); }
+                <path
+                    d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
 
-    let userRole = null;
-    let targetRole = null;
-    let isEditMode = false;
-    let lastActiveMarker = null;
-    const markers = {}; 
-    let addingMarkerMode = false;
-    let tempLatLng = null;
-    let markerToDelete = null;
+            </svg>
 
-    let navigationActive = false;
-    let watchId = null;
-    let userMarker = null;
-    let navPolyline = null;
-    let currentTargetLatLng = null;
+        </button>
 
-    // YENİ DEĞİŞKEN: Yıl Düzenleme için state
-    let markerToEditYearKey = null;
 
-    let isFocusMode = false;
+        <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="Numara Ara..."
+            inputmode="decimal"
+            pattern="[0-9.]*"
+            lang="en-US">
 
-    // --- LEAFLET AYARLARI (PERFORMANS ODAKLI) ---
-    const southWest = L.latLng(41.947443, 34.756365);
-    const northEast = L.latLng(41.952599, 34.764444);
-    const bounds = L.latLngBounds(southWest, northEast);
-    
-    // Canvas Mode AÇIK
-    const map = L.map('map', { 
-        center: bounds.getCenter(), 
-        zoom: 16, 
-        minZoom: 10, 
-        maxZoom: 22,
-        zoomControl: false,
-        preferCanvas: true // PERFORMANS
-    });
 
-    L.control.zoom({ position: 'bottomright' }).addTo(map);
-    L.imageOverlay('harita.jpg', bounds).addTo(map);
-    map.fitBounds(bounds);
+        <button
+            id="focusBtn"
+            class="focus-btn"
+            title="Sadece Bunu Göster">
 
-    // Chunked Loading AÇIK
-    const markersCluster = L.markerClusterGroup({ 
-        disableClusteringAtZoom: 19, 
-        spiderfyOnMaxZoom: true, 
-        showCoverageOnHover: false,
-        chunkedLoading: true, 
-        chunkInterval: 200,
-        chunkDelay: 50
-    });
-    map.addLayer(markersCluster);
+            <svg
+                style="width:20px;height:20px;fill:currentColor"
+                viewBox="0 0 24 24">
 
-    // --- FONKSİYONLAR ---
-    function openAuthModal(role) {
-        targetRole = role;
-        document.getElementById('authModal').style.display = 'flex';
-        document.getElementById('authTitle').innerText = role === 'admin' ? 'Yönetici Girişi' : 'Kullanıcı Girişi';
-        document.getElementById('authError').style.display = 'none';
-        document.getElementById('authUsername').value = '';
-        document.getElementById('authPassword').value = '';
-        document.getElementById('authUsername').focus();
-    }
+                <path
+                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
 
-    function attemptLogin() {
-        const u = document.getElementById('authUsername').value.trim();
-        const p = document.getElementById('authPassword').value.trim();
-        if (targetRole === 'user' && u === 'depo' && p === '1234') { userRole = 'user'; initAppLayout(); }
-        else if (targetRole === 'admin' && u === 'admin' && p === '1940') { userRole = 'admin'; initAppLayout(); }
-        else { document.getElementById('authError').style.display = 'block'; }
-    }
+            </svg>
 
-    function initAppLayout() {
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('authModal').style.display = 'none';
-        document.getElementById('map').style.display = 'block';
-        document.getElementById('searchWrapper').style.display = 'flex';
-        setTimeout(() => { map.invalidateSize(); map.fitBounds(bounds); }, 300);
+        </button>
 
-        const addBtn = document.getElementById('addMarkerBtn');
-        const lockBtn = document.getElementById('lockBtn');
-        const exportBtn = document.getElementById('exportBtn');
+    </div>
 
-        if (userRole === 'guest') { 
-            addBtn.style.display = 'none'; lockBtn.style.display = 'none'; exportBtn.style.display = 'none';
-        } else { 
-            addBtn.style.display = 'flex'; lockBtn.style.display = 'flex'; exportBtn.style.display = 'flex';
+
+    <!-- =========================================================
+         ACTION BUTONLARI
+    ========================================================= -->
+
+    <button
+        id="addMarkerBtn"
+        class="action-btn"
+        title="Yeni Ekle">
+
+        <svg viewBox="0 0 24 24">
+
+            <path
+                d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+
+        </svg>
+
+    </button>
+
+
+    <button
+        id="lockBtn"
+        class="action-btn"
+        title="Düzenleme Kilidi">
+
+        <svg viewBox="0 0 24 24">
+
+            <path
+                d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+
+        </svg>
+
+    </button>
+
+
+    <button
+        id="exportBtn"
+        class="action-btn"
+        title="Excel'e Aktar">
+
+        <svg viewBox="0 0 24 24">
+
+            <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-3H8v3H6V8h2v2h1V8h2v8zm5-1.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zm-3-3v1.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V11c0-1.66-1.34-3-3-3s-3 1.34-3 3v3h1.5v-3c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v1.5c0 .83-.67 1.5-1.5 1.5s-1.5-1.12-1.5-2.5V11h1.5v2.5z"/>
+
+        </svg>
+
+    </button>
+
+
+    <!-- =========================================================
+         İSTİF BİLGİ KARTI
+    ========================================================= -->
+
+    <div id="stackInfoCard">
+
+        <div class="stack-card-inner">
+
+            <button
+                id="stackCardClose"
+                class="stack-close"
+                title="Kapat">
+
+                ×
+
+            </button>
+
+
+            <div class="stack-card-header">
+
+                <div>
+
+                    <div
+                        id="cardStackNo"
+                        class="stack-card-no">
+
+                        İSTİF --
+
+                    </div>
+
+                    <div class="stack-card-caption">
+
+                        ORMAN EMVALİ DEPO KAYDI
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="cardStatus"
+                    class="stack-status">
+
+                    <span
+                        class="stack-status-dot">
+                    </span>
+
+                    <span id="cardStatusText">
+                        AKTİF
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stack-product">
+
+                <span class="stack-label">
+                    Ağaç Türü / Ürün
+                </span>
+
+                <div
+                    id="cardProduct"
+                    class="stack-product-value">
+
+                    --
+
+                </div>
+
+            </div>
+
+
+            <div class="stack-grid">
+
+                <div class="stack-stat">
+
+                    <span class="stack-label">
+                        ADET
+                    </span>
+
+                    <div
+                        id="cardAdet"
+                        class="stack-stat-value">
+
+                        --
+
+                    </div>
+
+                </div>
+
+
+                <div class="stack-stat">
+
+                    <span class="stack-label">
+                        HACİM
+                    </span>
+
+                    <div
+                        id="cardHacim"
+                        class="stack-stat-value">
+
+                        --
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="stack-info-row">
+
+                <div class="stack-small-info">
+
+                    <span class="stack-label">
+                        SINIF
+                    </span>
+
+                    <div
+                        id="cardSinif"
+                        class="stack-small-value">
+
+                        --
+
+                    </div>
+
+                </div>
+
+
+                <div class="stack-small-info">
+
+                    <span class="stack-label">
+                        BOY / KALINLIK
+                    </span>
+
+                    <div
+                        id="cardBoyKalinlik"
+                        class="stack-small-value">
+
+                        --
+
+                    </div>
+
+                </div>
+
+
+                <div class="stack-small-info">
+
+                    <span class="stack-label">
+                        TARİH
+                    </span>
+
+                    <div
+                        id="cardTarih"
+                        class="stack-small-value">
+
+                        --
+
+                    </div>
+
+                </div>
+
+
+                <div class="stack-small-info">
+
+                    <span class="stack-label">
+                        YIL
+                    </span>
+
+                    <div
+                        id="cardYil"
+                        class="stack-small-value">
+
+                        --
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="cardNavDistance"
+                class="stack-nav-distance">
+
+                Hedefe uzaklık: --
+
+            </div>
+
+
+            <button
+                id="cardGoButton"
+                class="stack-go-btn">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/>
+
+                </svg>
+
+                İSTİFE GİT
+
+            </button>
+
+
+            <button
+                id="cardStopButton"
+                class="stack-stop-btn">
+
+                NAVİGASYONU BİTİR
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         ESKİ NAV PANELİ
+         Masaüstünde korunuyor.
+         Kart açıldığında gizlenecek.
+    ========================================================= -->
+
+    <div id="bottomNavPanel">
+
+        <div class="nav-info-row">
+
+            <div>
+
+                <div
+                    id="navTargetTitle"
+                    class="nav-title">
+
+                    İstif No: --
+
+                </div>
+
+                <div class="nav-subtitle">
+
+                    Seçili Hedef
+
+                </div>
+
+            </div>
+
+            <div
+                id="navDistance"
+                class="nav-distance">
+
+                -- m
+
+            </div>
+
+        </div>
+
+
+        <button
+            id="btnStartNav"
+            class="btn-start-nav">
+
+            <svg
+                style="width:24px;height:24px;fill:white"
+                viewBox="0 0 24 24">
+
+                <path
+                    d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/>
+
+            </svg>
+
+            İstife Git (Başlat)
+
+        </button>
+
+
+        <button
+            id="btnStopNav"
+            class="btn-stop-nav">
+
+            Navigasyonu Bitir
+
+        </button>
+
+
+        <button
+            id="btnPanelEditYear"
+            class="btn-edit-year">
+
+            Yıl Bilgisini Düzenle
+
+        </button>
+
+
+        <button
+            id="btnPanelDelete"
+            class="btn-delete-nav">
+
+            Bu İstifi Sil
+
+        </button>
+
+    </div>
+
+
+    <!-- =========================================================
+         ADD MODAL
+    ========================================================= -->
+
+    <div
+        id="addModal"
+        class="modal">
+
+        <div class="modal-content">
+
+            <h2
+                style="
+                    color:#3b82f6;
+                    margin-bottom:20px;
+                    font-weight:800;
+                ">
+
+                İstif Detayları
+
+            </h2>
+
+
+            <div
+                style="
+                    margin-bottom:15px;
+                    text-align:left;
+                ">
+
+                <label
+                    style="
+                        color:rgba(255,255,255,0.5);
+                        font-size:12px;
+                        font-weight:700;
+                        margin-bottom:5px;
+                        display:block;
+                    ">
+
+                    İSTİF YILI
+
+                </label>
+
+
+                <div style="position:relative;">
+
+                    <select
+                        id="markerYear"
+                        style="
+                            width:100%;
+                            padding:14px;
+                            background:rgba(0,0,0,0.3);
+                            border:1px solid rgba(255,255,255,0.1);
+                            color:white;
+                            border-radius:10px;
+                            font-size:16px;
+                            outline:none;
+                            font-family:'Satoshi',sans-serif;
+                            appearance:none;
+                            cursor:pointer;
+                        ">
+
+                        <option value="2026">
+                            2026 (Aktif)
+                        </option>
+
+                        <option value="2025">
+                            2025 (Devir)
+                        </option>
+
+                    </select>
+
+                    <div
+                        style="
+                            position:absolute;
+                            right:15px;
+                            top:50%;
+                            transform:translateY(-50%);
+                            pointer-events:none;
+                            color:rgba(255,255,255,0.5);
+                        ">
+
+                        ▼
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div style="text-align:left;">
+
+                <label
+                    style="
+                        color:rgba(255,255,255,0.5);
+                        font-size:12px;
+                        font-weight:700;
+                        margin-bottom:5px;
+                        display:block;
+                    ">
+
+                    İSTİF NUMARASI
+
+                </label>
+
+                <input
+                    type="text"
+                    id="markerNumber"
+                    placeholder="Örn: 250"
+                    autocomplete="off"
+                    inputmode="decimal"
+                    pattern="[0-9.]*"
+                    lang="en-US"
+                    style="margin-bottom:0;">
+
+            </div>
+
+
+            <div
+                class="modal-buttons"
+                style="margin-top:20px;">
+
+                <button
+                    class="btn-cancel"
+                    id="btnAddCancel">
+
+                    İptal
+
+                </button>
+
+                <button
+                    class="btn-save"
+                    id="btnAddSave">
+
+                    Kaydet
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         EDIT YEAR MODAL
+    ========================================================= -->
+
+    <div
+        id="editYearModal"
+        class="modal">
+
+        <div class="modal-content">
+
+            <h2
+                style="
+                    color:#3b82f6;
+                    margin-bottom:20px;
+                    font-weight:800;
+                ">
+
+                İstif Yılını Düzenle
+
+            </h2>
+
+
+            <div
+                style="
+                    margin-bottom:15px;
+                    text-align:left;
+                ">
+
+                <label
+                    style="
+                        color:rgba(255,255,255,0.5);
+                        font-size:12px;
+                        font-weight:700;
+                        margin-bottom:5px;
+                        display:block;
+                    ">
+
+                    YENİ İSTİF YILI
+
+                </label>
+
+
+                <div style="position:relative;">
+
+                    <select
+                        id="editMarkerYear"
+                        style="
+                            width:100%;
+                            padding:14px;
+                            background:rgba(0,0,0,0.3);
+                            border:1px solid rgba(255,255,255,0.1);
+                            color:white;
+                            border-radius:10px;
+                            font-size:16px;
+                            outline:none;
+                            font-family:'Satoshi',sans-serif;
+                            appearance:none;
+                            cursor:pointer;
+                        ">
+
+                        <option value="2026">
+                            2026 (Aktif)
+                        </option>
+
+                        <option value="2025">
+                            2025 (Devir)
+                        </option>
+
+                    </select>
+
+                    <div
+                        style="
+                            position:absolute;
+                            right:15px;
+                            top:50%;
+                            transform:translateY(-50%);
+                            pointer-events:none;
+                            color:rgba(255,255,255,0.5);
+                        ">
+
+                        ▼
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="modal-buttons"
+                style="margin-top:20px;">
+
+                <button
+                    class="btn-cancel"
+                    id="btnEditYearCancel">
+
+                    İptal
+
+                </button>
+
+                <button
+                    class="btn-save"
+                    id="btnEditYearSave">
+
+                    Güncelle
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         DELETE MODAL
+    ========================================================= -->
+
+    <div
+        id="deleteModal"
+        class="modal">
+
+        <div class="modal-content">
+
+            <h2
+                style="
+                    color:#ef4444;
+                    margin-bottom:20px;
+                    font-weight:800;
+                ">
+
+                İstif Sil
+
+            </h2>
+
+
+            <p
+                style="
+                    margin-bottom:20px;
+                    color:rgba(255,255,255,0.7);
+                ">
+
+                Bu istifi silmek istediğinize emin misiniz?
+
+            </p>
+
+
+            <div class="modal-buttons">
+
+                <button
+                    class="btn-cancel"
+                    id="btnDeleteCancel">
+
+                    İptal
+
+                </button>
+
+                <button
+                    class="btn-delete"
+                    id="btnDeleteConfirm">
+
+                    Sil
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         MAP
+    ========================================================= -->
+
+    <div id="map"></div>
+
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+
+
+    <script type="module">
+
+        import {
+            initializeApp
         }
-    }
+        from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
-    function createNumberIcon(num, durum) {
-        const extraClass = (durum === 'yarim') ? 'yarim' : '';
-        return L.divIcon({
-            className: "custom-div-icon",
-            html: `<div class="pin-wrapper">
-                     <div class="pin-marker ${extraClass}" data-pin="${num}"></div>
-                     <div class="pin-number">${num}</div>
-                   </div>`,
-            iconSize: [50, 60], iconAnchor: [25, 60]
-        });
-    }
 
-    window.triggerDeleteGlobal = function(key) {
-        markerToDelete = { key: key, marker: markers[key] };
-        document.getElementById("deleteModal").style.display = 'flex';
-    };
+        import {
+            getDatabase,
+            ref,
+            push,
+            onChildAdded,
+            onChildChanged,
+            onChildRemoved,
+            remove,
+            update,
+            get
+        }
+        from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
-    window.triggerEditYearGlobal = function(key, currentYear) {
-        markerToEditYearKey = key;
-        document.getElementById("editMarkerYear").value = currentYear;
-        document.getElementById("editYearModal").style.display = 'flex';
-    };
 
-    function createMarker(key, d) {
-        if(!d.lat || !d.lng) return null;
-        
-        const marker = L.marker([d.lat, d.lng], { 
-            icon: createNumberIcon(d.title || "?", d.durum), 
-            draggable: isEditMode 
-        });
+        /* =========================================================
+           HATA FİLTRESİ
+        ========================================================= */
 
-        marker.myTitle = d.title; marker.firebaseKey = key;
-        marker.myYear = d.yil || 2026;
+        window.onerror = function(msg) {
 
-        marker.on('dragend', function(e) {
-            const newPos = marker.getLatLng();
-            update(ref(db, "points/" + key), { lat: newPos.lat, lng: newPos.lng }).catch(err => { marker.setLatLng([d.lat, d.lng]); });
-        });
-
-        marker.on('click', (e) => {
-            if(marker.dragging && marker.dragging.enabled() && marker._isDragging) return;
-            L.DomEvent.stopPropagation(e);
-            
-            if (!addingMarkerMode) {
-                if (lastActiveMarker && lastActiveMarker !== marker) {
-                    const el = lastActiveMarker.getElement();
-                    if(el) { 
-                        el.querySelector('.pin-marker')?.classList.remove('active'); 
-                        el.querySelector('.pin-number')?.classList.remove('active'); 
-                        el.querySelector('.pin-wrapper')?.classList.remove('bounce-anim'); 
-                    }
-                }
-                
-                const el = marker.getElement();
-                if(el) { 
-                    el.querySelector('.pin-marker')?.classList.add('active'); 
-                    el.querySelector('.pin-number')?.classList.add('active'); 
-                    el.querySelector('.pin-wrapper')?.classList.add('bounce-anim'); 
-                }
-                lastActiveMarker = marker; 
-                map.setView(marker.getLatLng(), Math.max(map.getZoom(), 18));
-                document.getElementById('navTargetTitle').innerText = "İstif No: " + d.title;
-                const navSubtitle = document.querySelector('.nav-subtitle');
-                const yilBilgisi = marker.myYear; 
-                navSubtitle.innerHTML = (yilBilgisi == 2026) ? '<span style="color: #4ade80; font-weight:bold;">● 2026 (Aktif)</span>' : `<span style="color: #facc15; font-weight:bold;">● ${yilBilgisi} (Devir)</span>`;
-                document.getElementById('navDistance').innerText = "-- m";
-                document.getElementById('bottomNavPanel').classList.add('active');
-                currentTargetLatLng = marker.getLatLng();
-                updateNavButtons();
-                
-                const deleteBtn = document.getElementById('btnPanelDelete');
-                if (isEditMode) { deleteBtn.style.display = 'block'; deleteBtn.onclick = function() { window.triggerDeleteGlobal(key); }; } 
-                else { deleteBtn.style.display = 'none'; }
-                
-                const editYearBtn = document.getElementById('btnPanelEditYear');
-                if (userRole === 'admin') { 
-                    editYearBtn.style.display = 'block'; 
-                    editYearBtn.onclick = function() { window.triggerEditYearGlobal(key, marker.myYear); }; 
-                } else { 
-                    editYearBtn.style.display = 'none'; 
-                }
+            if (
+                msg.includes("maxZoom") ||
+                msg.includes("_latLngToNewLayerPoint")
+            ) {
+                return false;
             }
-        });
-        return marker;
-    }
 
-    function updateNavButtons() {
-        if(navigationActive) { document.getElementById('btnStartNav').style.display = 'none'; document.getElementById('btnStopNav').style.display = 'flex'; } 
-        else { document.getElementById('btnStartNav').style.display = 'flex'; document.getElementById('btnStopNav').style.display = 'none'; }
-    }
+        };
 
-    function stopNavigation() {
-        navigationActive = false;
-        if(watchId) navigator.geolocation.clearWatch(watchId);
-        watchId = null;
-        if(navPolyline) { map.removeLayer(navPolyline); navPolyline = null; }
-        // userMarker'ı sadece locateMarker ile aynı değilse kaldır
-        if(userMarker && userMarker !== locateMarker) { map.removeLayer(userMarker); userMarker = null; }
-        else if(userMarker === locateMarker) { userMarker = null; } // sadece referansı temizle, markerı haritada bırak
-        updateNavButtons();
-        document.getElementById('navDistance').innerText = "-- m";
-        
-        if (isFocusMode) { toggleFocusMode(); }
 
-        if (lastActiveMarker) {
-             const el = lastActiveMarker.getElement();
-             if(el) { 
-                 el.querySelector('.pin-marker')?.classList.remove('active'); 
-                 el.querySelector('.pin-number')?.classList.remove('active'); 
-                 el.querySelector('.pin-wrapper')?.classList.remove('bounce-anim');
-             }
-             lastActiveMarker = null;
+        /* =========================================================
+           FIREBASE
+        ========================================================= */
+
+        const firebaseConfig = {
+
+            apiKey:
+                "AIzaSyBALVTNtwpBZEB4t8fhb7_I3nZJZzrnJU4",
+
+            authDomain:
+                "appharita.firebaseapp.com",
+
+            databaseURL:
+                "https://appharita-default-rtdb.firebaseio.com",
+
+            projectId:
+                "appharita",
+
+            storageBucket:
+                "appharita.firebasestorage.app",
+
+            messagingSenderId:
+                "825896245452",
+
+            appId:
+                "1:825896245452:web:15ae33b66df6446d708a69",
+
+            measurementId:
+                "G-3GS17644DL"
+
+        };
+
+
+        let app;
+        let db;
+        let pointsRef;
+
+
+        try {
+
+            app =
+                initializeApp(
+                    firebaseConfig
+                );
+
+            db =
+                getDatabase(app);
+
+            pointsRef =
+                ref(
+                    db,
+                    "points"
+                );
+
         }
-        document.getElementById('bottomNavPanel').classList.remove('active');
-    }
 
-    function updateUserLocation(position) {
-        const userLat = position.coords.latitude; const userLng = position.coords.longitude; const userLatLng = L.latLng(userLat, userLng);
-        if (!userMarker) {
-            const userIcon = L.divIcon({ className: 'user-location-marker', iconSize: [20, 20], iconAnchor: [10, 10] });
-            userMarker = L.marker(userLatLng, {icon: userIcon}).addTo(map);
-        } else { userMarker.setLatLng(userLatLng); }
-        if (navigationActive && currentTargetLatLng) {
-            const distance = map.distance(userLatLng, currentTargetLatLng);
-            document.getElementById('navDistance').innerText = Math.round(distance) + " m";
-            if (navPolyline) { navPolyline.setLatLngs([userLatLng, currentTargetLatLng]); } 
-            else { navPolyline = L.polyline([userLatLng, currentTargetLatLng], { color: '#3b82f6', weight: 4, opacity: 0.9, dashArray: '10, 10', renderer: L.canvas() }).addTo(map); }
+        catch (e) {
+
+            alert(
+                "Firebase Hatası: " +
+                e.message
+            );
+
         }
-    }
-    function locationError(err) { console.warn('GPS Hatası:', err); }
 
-    function toggleFocusMode() {
-        const btn = document.getElementById('focusBtn');
-        isFocusMode = !isFocusMode;
 
-        if (isFocusMode) {
-            if (!lastActiveMarker) {
-                alert("Lütfen önce haritadan veya aramadan bir istif seçiniz.");
-                isFocusMode = false;
-                return;
-            }
-            markersCluster.clearLayers();
-            markersCluster.addLayer(lastActiveMarker);
-            btn.classList.add('active-focus');
-            btn.innerHTML = `<svg style="width:20px; height:20px; fill:currentColor" viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>`;
-            
-        } else {
-            markersCluster.clearLayers();
-            const allMarkers = [];
-            for (let key in markers) {
-                allMarkers.push(markers[key]);
-            }
-            markersCluster.addLayers(allMarkers);
-            btn.classList.remove('active-focus');
-            btn.innerHTML = `<svg style="width:20px; height:20px; fill:currentColor" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>`;
-        }
-    }
+        /* =========================================================
+           STATE
+        ========================================================= */
 
-    // --- EVENT LISTENERLAR ---
-    document.getElementById('btnGuest').addEventListener('click', () => { userRole = 'guest'; initAppLayout(); });
-    document.getElementById('btnUser').addEventListener('click', () => { openAuthModal('user'); });
-    document.getElementById('btnAdmin').addEventListener('click', () => { openAuthModal('admin'); });
-    document.getElementById('btnAuthCancel').addEventListener('click', () => { document.getElementById('authModal').style.display = 'none'; });
-    document.getElementById('btnAuthLogin').addEventListener('click', attemptLogin);
+        let userRole = null;
 
-    document.getElementById('focusBtn').addEventListener('click', toggleFocusMode);
+        let targetRole = null;
 
-    // --- KONUM TAKIP BUTONU ---
-    let locateWatchId = null;
-    let isLocating = false;
-    let locateMarker = null;
+        let isEditMode = false;
 
-    function startLocate() {
-        if (!navigator.geolocation) { alert("Cihazınız konum servisini desteklemiyor."); return; }
-        isLocating = true;
-        const btn = document.getElementById('locateBtn');
-        btn.classList.add('locating');
-        btn.innerHTML = `<svg style="width:20px; height:20px; fill:currentColor" viewBox="0 0 24 24">
-            <path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
-        </svg>`;
+        let lastActiveMarker = null;
 
-        locateWatchId = navigator.geolocation.watchPosition(
-            (position) => {
-                const latlng = L.latLng(position.coords.latitude, position.coords.longitude);
-                if (!locateMarker) {
-                    const locIcon = L.divIcon({ className: 'user-location-marker', iconSize: [20, 20], iconAnchor: [10, 10] });
-                    locateMarker = L.marker(latlng, { icon: locIcon, zIndexOffset: 2000 }).addTo(map);
-                    map.setView(latlng, Math.max(map.getZoom(), 17), { animate: true });
-                } else {
-                    locateMarker.setLatLng(latlng);
+        const markers = {};
+
+        let addingMarkerMode = false;
+
+        let tempLatLng = null;
+
+        let markerToDelete = null;
+
+        let markerToEditYearKey = null;
+
+        let isFocusMode = false;
+
+
+        /* =========================================================
+           NAVIGATION STATE
+        ========================================================= */
+
+        let navigationActive = false;
+
+        let watchId = null;
+
+        let userMarker = null;
+
+        let navPolyline = null;
+
+        let currentTargetLatLng = null;
+
+
+        /* =========================================================
+           LOCATION STATE
+        ========================================================= */
+
+        let locateWatchId = null;
+
+        let isLocating = false;
+
+        let locateMarker = null;
+
+
+        /* =========================================================
+           SEÇİLİ İSTİF VERİSİ
+        ========================================================= */
+
+        let selectedStackData = null;
+
+        let selectedStackKey = null;
+
+
+        /* =========================================================
+           HARİTA BOUNDS
+        ========================================================= */
+
+        const southWest =
+            L.latLng(
+                41.947443,
+                34.756365
+            );
+
+        const northEast =
+            L.latLng(
+                41.952599,
+                34.764444
+            );
+
+        const bounds =
+            L.latLngBounds(
+                southWest,
+                northEast
+            );
+
+
+        /* =========================================================
+           HARİTA
+        ========================================================= */
+
+        const map =
+            L.map(
+                'map',
+                {
+
+                    center:
+                        bounds.getCenter(),
+
+                    zoom: 16,
+
+                    minZoom: 10,
+
+                    maxZoom: 22,
+
+                    zoomControl: false,
+
+                    preferCanvas: true
+
                 }
-                // Navigasyon aktifse o da güncellensin
-                if (navigationActive) { updateUserLocation(position); }
-            },
-            (err) => { console.warn('Konum Hatası:', err); },
-            { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 }
+            );
+
+
+        L.control.zoom({
+            position: 'bottomright'
+        })
+        .addTo(map);
+
+
+        L.imageOverlay(
+            'harita.jpg',
+            bounds
+        )
+        .addTo(map);
+
+
+        map.fitBounds(bounds);
+
+
+        /* =========================================================
+           MARKER CLUSTER
+        ========================================================= */
+
+        const markersCluster =
+            L.markerClusterGroup({
+
+                disableClusteringAtZoom: 19,
+
+                spiderfyOnMaxZoom: true,
+
+                showCoverageOnHover: false,
+
+                chunkedLoading: true,
+
+                chunkInterval: 200,
+
+                chunkDelay: 50
+
+            });
+
+
+        map.addLayer(
+            markersCluster
         );
-    }
 
-    function stopLocate() {
-        isLocating = false;
-        if (locateWatchId !== null) { navigator.geolocation.clearWatch(locateWatchId); locateWatchId = null; }
-        if (locateMarker && !navigationActive) { map.removeLayer(locateMarker); locateMarker = null; }
-        const btn = document.getElementById('locateBtn');
-        btn.classList.remove('locating');
-        btn.innerHTML = `<svg style="width:20px; height:20px; fill:currentColor" viewBox="0 0 24 24">
-            <path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
-        </svg>`;
-    }
 
-    document.getElementById('locateBtn').addEventListener('click', () => {
-        if (isLocating) { stopLocate(); } else { startLocate(); }
-    });
-    // --------------------------------
+        /* =========================================================
+           YARDIMCI
+           Güvenli metin
+        ========================================================= */
 
-    document.getElementById('btnStartNav').addEventListener('click', () => {
-        if(!currentTargetLatLng) return;
-        if (navigator.geolocation) {
-            navigationActive = true; updateNavButtons();
-            if(navPolyline) { map.removeLayer(navPolyline); }
-            watchId = navigator.geolocation.watchPosition(updateUserLocation, locationError, { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 });
-        } else { alert("Konum servisi kapalı."); }
-    });
+        function safeText(value, fallback = "--") {
 
-    document.getElementById('btnStopNav').addEventListener('click', stopNavigation);
+            if (
+                value === undefined ||
+                value === null ||
+                value === ""
+            ) {
 
-    // Yıl Düzenleme Butonları
-    document.getElementById("btnEditYearCancel").addEventListener("click", () => { 
-        document.getElementById("editYearModal").style.display = 'none'; 
-        markerToEditYearKey = null; 
-    });
+                return fallback;
 
-    document.getElementById("btnEditYearSave").addEventListener("click", () => {
-        if (markerToEditYearKey) {
-            const newYear = parseInt(document.getElementById("editMarkerYear").value);
-            update(ref(db, "points/" + markerToEditYearKey), { yil: newYear }).then(() => {
-                document.getElementById("editYearModal").style.display = 'none';
-                markerToEditYearKey = null;
-            }).catch(err => alert("Güncelleme hatası: " + err.message));
-        }
-    });
-
-    map.on('click', (e) => {
-        if(!addingMarkerMode && !navigationActive) { 
-            if(isFocusMode) toggleFocusMode();
-            document.getElementById('bottomNavPanel').classList.remove('active'); 
-            if (lastActiveMarker) {
-                 const el = lastActiveMarker.getElement();
-                 if(el) { 
-                     el.querySelector('.pin-marker')?.classList.remove('active'); 
-                     el.querySelector('.pin-number')?.classList.remove('active'); 
-                     el.querySelector('.pin-wrapper')?.classList.remove('bounce-anim'); 
-                 }
-                 lastActiveMarker = null;
             }
-        }
-        if (addingMarkerMode) {
-            tempLatLng = e.latlng;
-            document.getElementById("addModal").style.display = 'flex';
-            document.getElementById("markerNumber").value = "";
-            document.getElementById("markerNumber").focus();
-        }
-    });
 
-    onChildAdded(pointsRef, (snap) => {
-        if (markers[snap.key]) return; 
-        const marker = createMarker(snap.key, snap.val());
-        if(marker) { 
-            markers[snap.key] = marker; 
-            if (!isFocusMode) markersCluster.addLayer(marker); 
-        }
-    });
+            return String(value);
 
-    onChildChanged(pointsRef, (snap) => {
-        const marker = markers[snap.key];
-        if (marker) {
-            const d = snap.val();
-            const currentLL = marker.getLatLng();
-            if(Math.abs(currentLL.lat - d.lat) > 0.000001 || Math.abs(currentLL.lng - d.lng) > 0.000001) { marker.setLatLng([d.lat, d.lng]); }
-            if(marker.myTitle != d.title || marker.options.icon.options.className.includes('yarim') !== (d.durum === 'yarim')) {
-                marker.setIcon(createNumberIcon(d.title, d.durum)); marker.myTitle = d.title;
+        }
+
+
+        /* =========================================================
+           HACİM FORMATLAMA
+        ========================================================= */
+
+        function formatVolume(value) {
+
+            if (
+                value === undefined ||
+                value === null ||
+                value === ""
+            ) {
+
+                return "--";
+
             }
-            
-            // Eğer yıl değiştiyse senkronize et ve panel açıksa canlı yansıt
-            marker.myYear = d.yil || 2026;
-            if (lastActiveMarker === marker) {
-                const navSubtitle = document.querySelector('.nav-subtitle');
-                navSubtitle.innerHTML = (marker.myYear == 2026) ? '<span style="color: #4ade80; font-weight:bold;">● 2026 (Aktif)</span>' : `<span style="color: #facc15; font-weight:bold;">● ${marker.myYear} (Devir)</span>`;
+
+            const number =
+                Number(
+                    String(value)
+                    .replace(",", ".")
+                );
+
+
+            if (
+                Number.isNaN(number)
+            ) {
+
+                return (
+                    safeText(value) +
+                    " m³"
+                );
+
             }
-        }
-    });
 
-    onChildRemoved(pointsRef, (snap) => {
-        const marker = markers[snap.key];
-        if (marker) { 
-            markersCluster.removeLayer(marker); 
-            delete markers[snap.key]; 
-        }
-    });
 
-    const addMarkerBtn = document.getElementById("addMarkerBtn");
-    addMarkerBtn.addEventListener("click", () => {
-        addingMarkerMode = !addingMarkerMode;
-        if (addingMarkerMode) {
-            addMarkerBtn.classList.add("active"); 
-            addMarkerBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
-            map.getContainer().classList.add("crosshair-cursor-enabled");
-            
-            if (isFocusMode) toggleFocusMode();
-            document.getElementById('bottomNavPanel').classList.remove('active'); 
-            
-            if (lastActiveMarker) {
-                 const el = lastActiveMarker.getElement();
-                 if(el) { 
-                     el.querySelector('.pin-marker')?.classList.remove('active'); 
-                     el.querySelector('.pin-number')?.classList.remove('active'); 
-                     el.querySelector('.pin-wrapper')?.classList.remove('bounce-anim');
-                 }
-                 lastActiveMarker = null;
+            return (
+                number
+                .toLocaleString(
+                    "tr-TR",
+                    {
+                        minimumFractionDigits: 3,
+                        maximumFractionDigits: 3
+                    }
+                ) +
+                " m³"
+            );
+
+        }
+
+
+        /* =========================================================
+           LOGIN
+        ========================================================= */
+
+        function openAuthModal(role) {
+
+            targetRole =
+                role;
+
+            document
+                .getElementById(
+                    'authModal'
+                )
+                .style.display =
+                    'flex';
+
+
+            document
+                .getElementById(
+                    'authTitle'
+                )
+                .innerText =
+                    role === 'admin'
+                    ? 'Yönetici Girişi'
+                    : 'Kullanıcı Girişi';
+
+
+            document
+                .getElementById(
+                    'authError'
+                )
+                .style.display =
+                    'none';
+
+
+            document
+                .getElementById(
+                    'authUsername'
+                )
+                .value =
+                    '';
+
+
+            document
+                .getElementById(
+                    'authPassword'
+                )
+                .value =
+                    '';
+
+
+            document
+                .getElementById(
+                    'authUsername'
+                )
+                .focus();
+
+        }
+
+
+        function attemptLogin() {
+
+            const u =
+                document
+                .getElementById(
+                    'authUsername'
+                )
+                .value
+                .trim();
+
+
+            const p =
+                document
+                .getElementById(
+                    'authPassword'
+                )
+                .value
+                .trim();
+
+
+            if (
+                targetRole === 'user' &&
+                u === 'depo' &&
+                p === '1234'
+            ) {
+
+                userRole =
+                    'user';
+
+                initAppLayout();
+
             }
-        } else {
-            addMarkerBtn.classList.remove("active"); 
-            addMarkerBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>';
-            map.getContainer().classList.remove("crosshair-cursor-enabled");
-        }
-    });
 
-    document.getElementById("markerNumber").addEventListener("input", (e) => {
-        if (e.target.value.includes(",")) {
-            const pos = e.target.selectionStart;
-            e.target.value = e.target.value.replace(/,/g, ".");
-            if (pos !== null) e.target.setSelectionRange(pos, pos);
-        }
-    });
+            else if (
+                targetRole === 'admin' &&
+                u === 'admin' &&
+                p === '1940'
+            ) {
 
-    document.getElementById("btnAddSave").addEventListener("click", () => {
-        const val = document.getElementById("markerNumber").value.trim();
-        const selectedYear = document.getElementById("markerYear").value; 
-        if (val && tempLatLng) {
-            push(pointsRef, { lat: tempLatLng.lat, lng: tempLatLng.lng, title: val, yil: parseInt(selectedYear) });
-            document.getElementById("addModal").style.display = 'none';
-            tempLatLng = null; addingMarkerMode = false;
-            addMarkerBtn.classList.remove("active"); 
-            addMarkerBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>';
-            map.getContainer().classList.remove("crosshair-cursor-enabled");
-        }
-    });
+                userRole =
+                    'admin';
 
-    document.getElementById("btnAddCancel").addEventListener("click", () => { document.getElementById("addModal").style.display = 'none'; tempLatLng = null; });
-    
-    document.getElementById("btnDeleteConfirm").addEventListener("click", () => { 
-        if (markerToDelete) { 
-            remove(ref(db, `points/${markerToDelete.key}`)); 
-            document.getElementById("deleteModal").style.display = 'none'; markerToDelete = null; 
-            document.getElementById('bottomNavPanel').classList.remove('active'); 
-        } 
-    });
-    document.getElementById("btnDeleteCancel").addEventListener("click", () => { document.getElementById("deleteModal").style.display = 'none'; markerToDelete = null; });
+                initAppLayout();
 
-    document.getElementById('lockBtn').addEventListener('click', () => {
-        isEditMode = !isEditMode;
-        const btn = document.getElementById('lockBtn');
-        btn.classList.toggle('unlocked', isEditMode);
-        document.getElementById('map').classList.toggle('map-edit-active', isEditMode);
-        markersCluster.eachLayer(function(marker) { if (isEditMode) marker.dragging.enable(); else marker.dragging.disable(); });
-        const deleteBtn = document.getElementById('btnPanelDelete');
-        if (deleteBtn) { deleteBtn.style.display = isEditMode ? 'block' : 'none'; }
-    });
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-        if (e.target.value.includes(",")) {
-            const pos = e.target.selectionStart;
-            e.target.value = e.target.value.replace(/,/g, ".");
-            if (pos !== null) e.target.setSelectionRange(pos, pos);
-        }
-        const val = e.target.value.trim();
-        if(val === "") return;
-        
-        if (isFocusMode) toggleFocusMode();
-
-        for (let key in markers) {
-            if (markers[key].myTitle == val) {
-                markersCluster.zoomToShowLayer(markers[key], function() { markers[key].fire('click'); });
-                break;
             }
-        }
-    });
 
-    document.getElementById('exportBtn').addEventListener('click', async () => {
-        const snap = await get(pointsRef);
-        let csv = "ID;No;Yil;Lat;Lng\n";
-        snap.forEach(c => { const v=c.val(); csv+=`${c.key};${v.title};${v.yil || 2026};${v.lat};${v.lng}\n`; });
-        const blob = new Blob([csv], { type: 'text/csv' });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = `OrmanDepo_Data_${new Date().toLocaleDateString()}.csv`;
-        link.click();
-    });
-</script>
+            else {
+
+                document
+                    .getElementById(
+                        'authError'
+                    )
+                    .style.display =
+                        'block';
+
+            }
+
+        }
+
+
+        function initAppLayout() {
+
+            document
+                .getElementById(
+                    'loginScreen'
+                )
+                .style.display =
+                    'none';
+
+
+            document
+                .getElementById(
+                    'authModal'
+                )
+                .style.display =
+                    'none';
+
+
+            document
+                .getElementById(
+                    'map'
+                )
+                .style.display =
+                    'block';
+
+
+            document
+                .getElementById(
+                    'searchWrapper'
+                )
+                .style.display =
+                    'flex';
+
+
+            setTimeout(
+                () => {
+
+                    map.invalidateSize();
+
+                    map.fitBounds(
+                        bounds
+                    );
+
+                },
+                300
+            );
+
+
+            const addBtn =
+                document
+                .getElementById(
+                    'addMarkerBtn'
+                );
+
+
+            const lockBtn =
+                document
+                .getElementById(
+                    'lockBtn'
+                );
+
+
+            const exportBtn =
+                document
+                .getElementById(
+                    'exportBtn'
+                );
+
+
+            if (
+                userRole === 'guest'
+            ) {
+
+                addBtn.style.display =
+                    'none';
+
+                lockBtn.style.display =
+                    'none';
+
+                exportBtn.style.display =
+                    'none';
+
+            }
+
+            else {
+
+                addBtn.style.display =
+                    'flex';
+
+                lockBtn.style.display =
+                    'flex';
+
+                exportBtn.style.display =
+                    'flex';
+
+            }
+
+        }
+
+
+        /* =========================================================
+           PIN ICON
+        ========================================================= */
+
+        function createNumberIcon(
+            num,
+            durum
+        ) {
+
+            const extraClass =
+                durum === 'yarim'
+                ? 'yarim'
+                : '';
+
+
+            return L.divIcon({
+
+                className:
+                    "custom-div-icon",
+
+                html:
+
+                    `<div class="pin-wrapper">
+
+                        <div
+                            class="pin-marker ${extraClass}"
+                            data-pin="${safeText(num)}">
+                        </div>
+
+                        <div class="pin-number">
+                            ${safeText(num)}
+                        </div>
+
+                    </div>`,
+
+                iconSize:
+                    [50,60],
+
+                iconAnchor:
+                    [25,60]
+
+            });
+
+        }
+
+
+        /* =========================================================
+           KARTI KAPAT
+        ========================================================= */
+
+        function closeStackCard() {
+
+            document
+                .getElementById(
+                    'stackInfoCard'
+                )
+                .classList
+                .remove(
+                    'active'
+                );
+
+
+            document
+                .getElementById(
+                    'cardNavDistance'
+                )
+                .classList
+                .remove(
+                    'active'
+                );
+
+
+            document
+                .getElementById(
+                    'cardStopButton'
+                )
+                .style.display =
+                    'none';
+
+
+            document
+                .getElementById(
+                    'cardGoButton'
+                )
+                .style.display =
+                    'flex';
+
+
+            if (
+                !navigationActive
+            ) {
+
+                clearActiveMarker();
+
+            }
+
+        }
+
+
+        /* =========================================================
+           AKTİF PINİ TEMİZLE
+        ========================================================= */
+
+        function clearActiveMarker() {
+
+            if (
+                !lastActiveMarker
+            ) {
+
+                return;
+
+            }
+
+
+            const el =
+                lastActiveMarker
+                .getElement();
+
+
+            if (el) {
+
+                el
+                    .querySelector(
+                        '.pin-marker'
+                    )
+                    ?.classList
+                    .remove(
+                        'active'
+                    );
+
+
+                el
+                    .querySelector(
+                        '.pin-number'
+                    )
+                    ?.classList
+                    .remove(
+                        'active'
+                    );
+
+
+                el
+                    .querySelector(
+                        '.pin-wrapper'
+                    )
+                    ?.classList
+                    .remove(
+                        'bounce-anim'
+                    );
+
+            }
+
+
+            lastActiveMarker =
+                null;
+
+        }
+
+
+        /* =========================================================
+           KARTI DOLDUR
+        ========================================================= */
+
+        function populateStackCard(
+            key,
+            d
+        ) {
+
+            selectedStackData =
+                d;
+
+            selectedStackKey =
+                key;
+
+
+            const stackNo =
+                safeText(
+                    d.title
+                );
+
+
+            const yil =
+                d.yil || 2026;
+
+
+            const durum =
+                d.durum === 'yarim'
+                ? 'YARI'
+                : (
+                    Number(yil) === 2026
+                    ? 'AKTİF'
+                    : 'DEVİR'
+                );
+
+
+            document
+                .getElementById(
+                    'cardStackNo'
+                )
+                .innerText =
+                    'İSTİF ' +
+                    stackNo;
+
+
+            document
+                .getElementById(
+                    'cardProduct'
+                )
+                .innerText =
+                    safeText(
+                        d.agacTuru,
+                        ''
+                    ) +
+                    (
+                        d.agacTuru &&
+                        d.urunCinsi
+                        ? ' · '
+                        : ''
+                    ) +
+                    safeText(
+                        d.urunCinsi,
+                        'Ürün bilgisi yok'
+                    );
+
+
+            document
+                .getElementById(
+                    'cardAdet'
+                )
+                .innerText =
+                    safeText(
+                        d.adet
+                    );
+
+
+            document
+                .getElementById(
+                    'cardHacim'
+                )
+                .innerText =
+                    formatVolume(
+                        d.hacim
+                    );
+
+
+            document
+                .getElementById(
+                    'cardSinif'
+                )
+                .innerText =
+                    safeText(
+                        d.sinif
+                    );
+
+
+            document
+                .getElementById(
+                    'cardBoyKalinlik'
+                )
+                .innerText =
+                    safeText(
+                        d.boyKalinlik
+                    );
+
+
+            document
+                .getElementById(
+                    'cardTarih'
+                )
+                .innerText =
+                    safeText(
+                        d.tarih
+                    );
+
+
+            document
+                .getElementById(
+                    'cardYil'
+                )
+                .innerText =
+                    safeText(
+                        yil
+                    );
+
+
+            document
+                .getElementById(
+                    'cardStatusText'
+                )
+                .innerText =
+                    durum;
+
+
+            const status =
+                document
+                .getElementById(
+                    'cardStatus'
+                );
+
+
+            if (
+                d.durum === 'yarim'
+            ) {
+
+                status.style.background =
+                    'rgba(250,204,21,0.10)';
+
+                status.style.color =
+                    '#fde047';
+
+                status.style.borderColor =
+                    'rgba(250,204,21,0.22)';
+
+            }
+
+            else if (
+                Number(yil) !== 2026
+            ) {
+
+                status.style.background =
+                    'rgba(250,204,21,0.10)';
+
+                status.style.color =
+                    '#fde047';
+
+                status.style.borderColor =
+                    'rgba(250,204,21,0.22)';
+
+            }
+
+            else {
+
+                status.style.background =
+                    'rgba(74,222,128,0.10)';
+
+                status.style.color =
+                    '#86efac';
+
+                status.style.borderColor =
+                    'rgba(74,222,128,0.20)';
+
+            }
+
+
+            document
+                .getElementById(
+                    'stackInfoCard'
+                )
+                .classList
+                .add(
+                    'active'
+                );
+
+        }
+
+
+        /* =========================================================
+           PIN TIKLAMADA KART AÇ
+        ========================================================= */
+
+        function selectMarker(
+            key,
+            marker,
+            d
+        ) {
+
+            if (
+                addingMarkerMode
+            ) {
+
+                return;
+
+            }
+
+
+            if (
+                lastActiveMarker &&
+                lastActiveMarker !== marker
+            ) {
+
+                const oldEl =
+                    lastActiveMarker
+                    .getElement();
+
+
+                if (oldEl) {
+
+                    oldEl
+                        .querySelector(
+                            '.pin-marker'
+                        )
+                        ?.classList
+                        .remove(
+                            'active'
+                        );
+
+
+                    oldEl
+                        .querySelector(
+                            '.pin-number'
+                        )
+                        ?.classList
+                        .remove(
+                            'active'
+                        );
+
+
+                    oldEl
+                        .querySelector(
+                            '.pin-wrapper'
+                        )
+                        ?.classList
+                        .remove(
+                            'bounce-anim'
+                        );
+
+                }
+
+            }
+
+
+            const el =
+                marker.getElement();
+
+
+            if (el) {
+
+                el
+                    .querySelector(
+                        '.pin-marker'
+                    )
+                    ?.classList
+                    .add(
+                        'active'
+                    );
+
+
+                el
+                    .querySelector(
+                        '.pin-number'
+                    )
+                    ?.classList
+                    .add(
+                        'active'
+                    );
+
+
+                el
+                    .querySelector(
+                        '.pin-wrapper'
+                    )
+                    ?.classList
+                    .add(
+                        'bounce-anim'
+                    );
+
+            }
+
+
+            lastActiveMarker =
+                marker;
+
+
+            currentTargetLatLng =
+                marker.getLatLng();
+
+
+            /*
+             * Haritadan pin seçildiğinde
+             * kart açılır.
+             */
+
+            populateStackCard(
+                key,
+                d
+            );
+
+
+            /*
+             * Haritada hedefe yaklaş.
+             */
+
+            map.setView(
+                marker.getLatLng(),
+                Math.max(
+                    map.getZoom(),
+                    18
+                )
+            );
+
+
+            /*
+             * Eski alt paneli masaüstünde
+             * de kartla çakıştırmıyoruz.
+             */
+
+            document
+                .getElementById(
+                    'bottomNavPanel'
+                )
+                .classList
+                .remove(
+                    'active'
+                );
+
+
+            /*
+             * Eski panel state'i
+             * yine güncel tutuluyor.
+             */
+
+            document
+                .getElementById(
+                    'navTargetTitle'
+                )
+                .innerText =
+                    "İstif No: " +
+                    safeText(
+                        d.title
+                    );
+
+
+            const navSubtitle =
+                document.querySelector(
+                    '.nav-subtitle'
+                );
+
+
+            const yilBilgisi =
+                marker.myYear;
+
+
+            navSubtitle.innerHTML =
+                Number(yilBilgisi) === 2026
+                ?
+                    '<span style="color:#4ade80;font-weight:bold;">● 2026 (Aktif)</span>'
+                :
+                    `<span style="color:#facc15;font-weight:bold;">● ${safeText(yilBilgisi)} (Devir)</span>`;
+
+
+            document
+                .getElementById(
+                    'navDistance'
+                )
+                .innerText =
+                    "-- m";
+
+
+            /*
+             * Silme butonu
+             */
+
+            const deleteBtn =
+                document
+                .getElementById(
+                    'btnPanelDelete'
+                );
+
+
+            if (
+                isEditMode
+            ) {
+
+                deleteBtn.style.display =
+                    'block';
+
+
+                deleteBtn.onclick =
+                    function() {
+
+                        window
+                            .triggerDeleteGlobal(
+                                key
+                            );
+
+                    };
+
+            }
+
+            else {
+
+                deleteBtn.style.display =
+                    'none';
+
+            }
+
+
+            /*
+             * Yıl düzenleme
+             */
+
+            const editYearBtn =
+                document
+                .getElementById(
+                    'btnPanelEditYear'
+                );
+
+
+            if (
+                userRole === 'admin'
+            ) {
+
+                editYearBtn.style.display =
+                    'block';
+
+
+                editYearBtn.onclick =
+                    function() {
+
+                        window
+                            .triggerEditYearGlobal(
+                                key,
+                                marker.myYear
+                            );
+
+                    };
+
+            }
+
+            else {
+
+                editYearBtn.style.display =
+                    'none';
+
+            }
+
+        }
+
+
+        /* =========================================================
+           MARKER OLUŞTUR
+        ========================================================= */
+
+        function createMarker(
+            key,
+            d
+        ) {
+
+            if (
+                d.lat === undefined ||
+                d.lng === undefined
+            ) {
+
+                return null;
+
+            }
+
+
+            const marker =
+                L.marker(
+                    [
+                        Number(d.lat),
+                        Number(d.lng)
+                    ],
+                    {
+
+                        icon:
+                            createNumberIcon(
+                                d.title || "?",
+                                d.durum
+                            ),
+
+                        draggable:
+                            isEditMode
+
+                    }
+                );
+
+
+            marker.myTitle =
+                safeText(
+                    d.title
+                );
+
+
+            marker.firebaseKey =
+                key;
+
+
+            marker.myYear =
+                d.yil || 2026;
+
+
+            /*
+             * Marker üzerinde Firebase'den
+             * gelen ham veriyi saklıyoruz.
+             *
+             * Bu veri marker başına sadece
+             * bir JS objesi olduğundan hafiftir.
+             */
+
+            marker.stackData =
+                d;
+
+
+            marker.on(
+                'dragend',
+                function() {
+
+                    const newPos =
+                        marker.getLatLng();
+
+
+                    update(
+                        ref(
+                            db,
+                            "points/" + key
+                        ),
+                        {
+
+                            lat:
+                                newPos.lat,
+
+                            lng:
+                                newPos.lng
+
+                        }
+                    )
+                    .catch(
+                        () => {
+
+                            marker.setLatLng(
+                                [
+                                    d.lat,
+                                    d.lng
+                                ]
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+            marker.on(
+                'click',
+                function(e) {
+
+                    if (
+                        marker.dragging &&
+                        marker.dragging.enabled() &&
+                        marker._isDragging
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    L.DomEvent
+                        .stopPropagation(e);
+
+
+                    /*
+                     * KRİTİK:
+                     *
+                     * PIN TIKLAMASI =
+                     * KART AÇ
+                     */
+
+                    if (
+                        !addingMarkerMode
+                    ) {
+
+                        selectMarker(
+                            key,
+                            marker,
+                            marker.stackData
+                        );
+
+                    }
+
+                }
+            );
+
+
+            return marker;
+
+        }
+
+
+        /* =========================================================
+           NAV BUTTON STATE
+        ========================================================= */
+
+        function updateNavButtons() {
+
+            if (
+                navigationActive
+            ) {
+
+                document
+                    .getElementById(
+                        'btnStartNav'
+                    )
+                    .style.display =
+                        'none';
+
+
+                document
+                    .getElementById(
+                        'btnStopNav'
+                    )
+                    .style.display =
+                        'flex';
+
+            }
+
+            else {
+
+                document
+                    .getElementById(
+                        'btnStartNav'
+                    )
+                    .style.display =
+                        'flex';
+
+
+                document
+                    .getElementById(
+                        'btnStopNav'
+                    )
+                    .style.display =
+                        'none';
+
+            }
+
+        }
+
+
+        /* =========================================================
+           KART NAV BUTTON STATE
+        ========================================================= */
+
+        function updateCardNavButtons() {
+
+            const goButton =
+                document
+                .getElementById(
+                    'cardGoButton'
+                );
+
+
+            const stopButton =
+                document
+                .getElementById(
+                    'cardStopButton'
+                );
+
+
+            if (
+                navigationActive
+            ) {
+
+                goButton.style.display =
+                    'none';
+
+                stopButton.style.display =
+                    'block';
+
+            }
+
+            else {
+
+                goButton.style.display =
+                    'flex';
+
+                stopButton.style.display =
+                    'none';
+
+            }
+
+        }
+
+
+        /* =========================================================
+           NAVIGASYON DURDUR
+        ========================================================= */
+
+        function stopNavigation() {
+
+            navigationActive =
+                false;
+
+
+            if (
+                watchId !== null
+            ) {
+
+                navigator
+                    .geolocation
+                    .clearWatch(
+                        watchId
+                    );
+
+            }
+
+
+            watchId =
+                null;
+
+
+            if (
+                navPolyline
+            ) {
+
+                map.removeLayer(
+                    navPolyline
+                );
+
+                navPolyline =
+                    null;
+
+            }
+
+
+            if (
+                userMarker &&
+                userMarker !== locateMarker
+            ) {
+
+                map.removeLayer(
+                    userMarker
+                );
+
+                userMarker =
+                    null;
+
+            }
+
+            else if (
+                userMarker === locateMarker
+            ) {
+
+                userMarker =
+                    null;
+
+            }
+
+
+            updateNavButtons();
+
+            updateCardNavButtons();
+
+
+            document
+                .getElementById(
+                    'navDistance'
+                )
+                .innerText =
+                    "-- m";
+
+
+            document
+                .getElementById(
+                    'cardNavDistance'
+                )
+                .classList
+                .remove(
+                    'active'
+                );
+
+
+            /*
+             * Kart açık kalır.
+             *
+             * Kullanıcı navigasyonu bitirdiğinde
+             * istif kartını görmeye devam eder.
+             */
+
+        }
+
+
+        /* =========================================================
+           KULLANICI KONUMU
+        ========================================================= */
+
+        function updateUserLocation(
+            position
+        ) {
+
+            const userLat =
+                position.coords.latitude;
+
+
+            const userLng =
+                position.coords.longitude;
+
+
+            const userLatLng =
+                L.latLng(
+                    userLat,
+                    userLng
+                );
+
+
+            if (
+                !userMarker
+            ) {
+
+                const userIcon =
+                    L.divIcon({
+
+                        className:
+                            'user-location-marker',
+
+                        iconSize:
+                            [20,20],
+
+                        iconAnchor:
+                            [10,10]
+
+                    });
+
+
+                userMarker =
+                    L.marker(
+                        userLatLng,
+                        {
+                            icon:
+                                userIcon
+                        }
+                    )
+                    .addTo(map);
+
+            }
+
+            else {
+
+                userMarker
+                    .setLatLng(
+                        userLatLng
+                    );
+
+            }
+
+
+            if (
+                navigationActive &&
+                currentTargetLatLng
+            ) {
+
+                const distance =
+                    map.distance(
+                        userLatLng,
+                        currentTargetLatLng
+                    );
+
+
+                const distanceText =
+                    Math.round(
+                        distance
+                    ) +
+                    " m";
+
+
+                document
+                    .getElementById(
+                        'navDistance'
+                    )
+                    .innerText =
+                        distanceText;
+
+
+                const cardDistance =
+                    document
+                    .getElementById(
+                        'cardNavDistance'
+                    );
+
+
+                cardDistance.innerText =
+                    "Hedefe uzaklık: " +
+                    distanceText;
+
+
+                cardDistance
+                    .classList
+                    .add(
+                        'active'
+                    );
+
+
+                if (
+                    navPolyline
+                ) {
+
+                    navPolyline
+                        .setLatLngs(
+                            [
+                                userLatLng,
+                                currentTargetLatLng
+                            ]
+                        );
+
+                }
+
+                else {
+
+                    navPolyline =
+                        L.polyline(
+                            [
+                                userLatLng,
+                                currentTargetLatLng
+                            ],
+                            {
+
+                                color:
+                                    '#3b82f6',
+
+                                weight:
+                                    4,
+
+                                opacity:
+                                    0.9,
+
+                                dashArray:
+                                    '10, 10',
+
+                                renderer:
+                                    L.canvas()
+
+                            }
+                        )
+                        .addTo(map);
+
+                }
+
+            }
+
+        }
+
+
+        function locationError(err) {
+
+            console.warn(
+                'GPS Hatası:',
+                err
+            );
+
+        }
+
+
+        /* =========================================================
+           KARTTAN NAVİGASYON BAŞLAT
+        ========================================================= */
+
+        function startNavigation() {
+
+            if (
+                !currentTargetLatLng
+            ) {
+
+                alert(
+                    "Önce bir istif seçiniz."
+                );
+
+                return;
+
+            }
+
+
+            if (
+                !navigator.geolocation
+            ) {
+
+                alert(
+                    "Konum servisi desteklenmiyor."
+                );
+
+                return;
+
+            }
+
+
+            navigationActive =
+                true;
+
+
+            updateNavButtons();
+
+            updateCardNavButtons();
+
+
+            if (
+                navPolyline
+            ) {
+
+                map.removeLayer(
+                    navPolyline
+                );
+
+                navPolyline =
+                    null;
+
+            }
+
+
+            watchId =
+                navigator
+                .geolocation
+                .watchPosition(
+                    updateUserLocation,
+                    locationError,
+                    {
+
+                        enableHighAccuracy:
+                            true,
+
+                        maximumAge:
+                            5000,
+
+                        timeout:
+                            10000
+
+                    }
+                );
+
+        }
+
+
+        /* =========================================================
+           FOCUS MODE
+        ========================================================= */
+
+        function toggleFocusMode() {
+
+            const btn =
+                document
+                .getElementById(
+                    'focusBtn'
+                );
+
+
+            isFocusMode =
+                !isFocusMode;
+
+
+            if (
+                isFocusMode
+            ) {
+
+                if (
+                    !lastActiveMarker
+                ) {
+
+                    alert(
+                        "Lütfen önce haritadan veya aramadan bir istif seçiniz."
+                    );
+
+
+                    isFocusMode =
+                        false;
+
+
+                    return;
+
+                }
+
+
+                markersCluster
+                    .clearLayers();
+
+
+                markersCluster
+                    .addLayer(
+                        lastActiveMarker
+                    );
+
+
+                btn
+                    .classList
+                    .add(
+                        'active-focus'
+                    );
+
+
+                btn.innerHTML =
+
+                    `<svg
+                        style="width:20px;height:20px;fill:currentColor"
+                        viewBox="0 0 24 24">
+
+                        <path
+                            d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53z"/>
+
+                    </svg>`;
+
+            }
+
+            else {
+
+                markersCluster
+                    .clearLayers();
+
+
+                const allMarkers =
+                    [];
+
+
+                for (
+                    let key in markers
+                ) {
+
+                    allMarkers
+                        .push(
+                            markers[key]
+                        );
+
+                }
+
+
+                markersCluster
+                    .addLayers(
+                        allMarkers
+                    );
+
+
+                btn
+                    .classList
+                    .remove(
+                        'active-focus'
+                    );
+
+
+                btn.innerHTML =
+
+                    `<svg
+                        style="width:20px;height:20px;fill:currentColor"
+                        viewBox="0 0 24 24">
+
+                        <path
+                            d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5 6-7.5 11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+
+                    </svg>`;
+
+            }
+
+        }
+
+
+        /* =========================================================
+           DELETE GLOBAL
+        ========================================================= */
+
+        window.triggerDeleteGlobal =
+            function(key) {
+
+                markerToDelete = {
+
+                    key:
+                        key,
+
+                    marker:
+                        markers[key]
+
+                };
+
+
+                document
+                    .getElementById(
+                        "deleteModal"
+                    )
+                    .style.display =
+                        'flex';
+
+            };
+
+
+        /* =========================================================
+           YEAR EDIT GLOBAL
+        ========================================================= */
+
+        window.triggerEditYearGlobal =
+            function(
+                key,
+                currentYear
+            ) {
+
+                markerToEditYearKey =
+                    key;
+
+
+                document
+                    .getElementById(
+                        "editMarkerYear"
+                    )
+                    .value =
+                        currentYear;
+
+
+                document
+                    .getElementById(
+                        "editYearModal"
+                    )
+                    .style.display =
+                        'flex';
+
+            };
+
+
+        /* =========================================================
+           LOGIN EVENTS
+        ========================================================= */
+
+        document
+            .getElementById(
+                'btnGuest'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    userRole =
+                        'guest';
+
+                    initAppLayout();
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                'btnUser'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    openAuthModal(
+                        'user'
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                'btnAdmin'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    openAuthModal(
+                        'admin'
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                'btnAuthCancel'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    document
+                        .getElementById(
+                            'authModal'
+                        )
+                        .style.display =
+                            'none';
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                'btnAuthLogin'
+            )
+            .addEventListener(
+                'click',
+                attemptLogin
+            );
+
+
+        document
+            .getElementById(
+                'focusBtn'
+            )
+            .addEventListener(
+                'click',
+                toggleFocusMode
+            );
+
+
+        /* =========================================================
+           KART KAPAT
+        ========================================================= */
+
+        document
+            .getElementById(
+                'stackCardClose'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    closeStackCard();
+
+                }
+            );
+
+
+        /* =========================================================
+           KARTTAN İSTİFE GİT
+        ========================================================= */
+
+        document
+            .getElementById(
+                'cardGoButton'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    startNavigation();
+
+                }
+            );
+
+
+        /* =========================================================
+           KARTTAN NAVİGASYONU BİTİR
+        ========================================================= */
+
+        document
+            .getElementById(
+                'cardStopButton'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    stopNavigation();
+
+                }
+            );
+
+
+        /* =========================================================
+           KONUM TAKİBİ
+        ========================================================= */
+
+        function startLocate() {
+
+            if (
+                !navigator.geolocation
+            ) {
+
+                alert(
+                    "Cihazınız konum servisini desteklemiyor."
+                );
+
+                return;
+
+            }
+
+
+            isLocating =
+                true;
+
+
+            const btn =
+                document
+                .getElementById(
+                    'locateBtn'
+                );
+
+
+            btn
+                .classList
+                .add(
+                    'locating'
+                );
+
+
+            locateWatchId =
+                navigator
+                .geolocation
+                .watchPosition(
+
+                    (position) => {
+
+                        const latlng =
+                            L.latLng(
+                                position.coords.latitude,
+                                position.coords.longitude
+                            );
+
+
+                        if (
+                            !locateMarker
+                        ) {
+
+                            const locIcon =
+                                L.divIcon({
+
+                                    className:
+                                        'user-location-marker',
+
+                                    iconSize:
+                                        [20,20],
+
+                                    iconAnchor:
+                                        [10,10]
+
+                                });
+
+
+                            locateMarker =
+                                L.marker(
+                                    latlng,
+                                    {
+
+                                        icon:
+                                            locIcon,
+
+                                        zIndexOffset:
+                                            2000
+
+                                    }
+                                )
+                                .addTo(map);
+
+
+                            map.setView(
+                                latlng,
+                                Math.max(
+                                    map.getZoom(),
+                                    17
+                                ),
+                                {
+                                    animate:
+                                        true
+                                }
+                            );
+
+                        }
+
+                        else {
+
+                            locateMarker
+                                .setLatLng(
+                                    latlng
+                                );
+
+                        }
+
+
+                        if (
+                            navigationActive
+                        ) {
+
+                            updateUserLocation(
+                                position
+                            );
+
+                        }
+
+                    },
+
+
+                    (err) => {
+
+                        console.warn(
+                            'Konum Hatası:',
+                            err
+                        );
+
+                    },
+
+
+                    {
+
+                        enableHighAccuracy:
+                            true,
+
+                        maximumAge:
+                            3000,
+
+                        timeout:
+                            10000
+
+                    }
+
+                );
+
+        }
+
+
+        function stopLocate() {
+
+            isLocating =
+                false;
+
+
+            if (
+                locateWatchId !== null
+            ) {
+
+                navigator
+                    .geolocation
+                    .clearWatch(
+                        locateWatchId
+                    );
+
+
+                locateWatchId =
+                    null;
+
+            }
+
+
+            if (
+                locateMarker &&
+                !navigationActive
+            ) {
+
+                map.removeLayer(
+                    locateMarker
+                );
+
+
+                locateMarker =
+                    null;
+
+            }
+
+
+            const btn =
+                document
+                .getElementById(
+                    'locateBtn'
+                );
+
+
+            btn
+                .classList
+                .remove(
+                    'locating'
+                );
+
+        }
+
+
+        document
+            .getElementById(
+                'locateBtn'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    if (
+                        isLocating
+                    ) {
+
+                        stopLocate();
+
+                    }
+
+                    else {
+
+                        startLocate();
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           ESKİ NAV BUTTON
+        ========================================================= */
+
+        document
+            .getElementById(
+                'btnStartNav'
+            )
+            .addEventListener(
+                'click',
+                startNavigation
+            );
+
+
+        document
+            .getElementById(
+                'btnStopNav'
+            )
+            .addEventListener(
+                'click',
+                stopNavigation
+            );
+
+
+        /* =========================================================
+           YEAR EDIT
+        ========================================================= */
+
+        document
+            .getElementById(
+                "btnEditYearCancel"
+            )
+            .addEventListener(
+                "click",
+                () => {
+
+                    document
+                        .getElementById(
+                            "editYearModal"
+                        )
+                        .style.display =
+                            'none';
+
+
+                    markerToEditYearKey =
+                        null;
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "btnEditYearSave"
+            )
+            .addEventListener(
+                "click",
+                () => {
+
+                    if (
+                        markerToEditYearKey
+                    ) {
+
+                        const newYear =
+                            parseInt(
+                                document
+                                    .getElementById(
+                                        "editMarkerYear"
+                                    )
+                                    .value
+                            );
+
+
+                        update(
+                            ref(
+                                db,
+                                "points/" +
+                                markerToEditYearKey
+                            ),
+                            {
+                                yil:
+                                    newYear
+                            }
+                        )
+                        .then(
+                            () => {
+
+                                document
+                                    .getElementById(
+                                        "editYearModal"
+                                    )
+                                    .style.display =
+                                        'none';
+
+
+                                markerToEditYearKey =
+                                    null;
+
+                            }
+                        )
+                        .catch(
+                            err => {
+
+                                alert(
+                                    "Güncelleme hatası: " +
+                                    err.message
+                                );
+
+                            }
+                        );
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           MAP CLICK
+        ========================================================= */
+
+        map.on(
+            'click',
+            (e) => {
+
+                if (
+                    !addingMarkerMode &&
+                    !navigationActive
+                ) {
+
+                    if (
+                        isFocusMode
+                    ) {
+
+                        toggleFocusMode();
+
+                    }
+
+
+                    closeStackCard();
+
+                }
+
+
+                if (
+                    addingMarkerMode
+                ) {
+
+                    tempLatLng =
+                        e.latlng;
+
+
+                    document
+                        .getElementById(
+                            "addModal"
+                        )
+                        .style.display =
+                            'flex';
+
+
+                    document
+                        .getElementById(
+                            "markerNumber"
+                        )
+                        .value =
+                            "";
+
+
+                    document
+                        .getElementById(
+                            "markerNumber"
+                        )
+                        .focus();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           FIREBASE CHILD ADDED
+        ========================================================= */
+
+        onChildAdded(
+            pointsRef,
+            (snap) => {
+
+                if (
+                    markers[snap.key]
+                ) {
+
+                    return;
+
+                }
+
+
+                const data =
+                    snap.val();
+
+
+                const marker =
+                    createMarker(
+                        snap.key,
+                        data
+                    );
+
+
+                if (
+                    marker
+                ) {
+
+                    markers[snap.key] =
+                        marker;
+
+
+                    if (
+                        !isFocusMode
+                    ) {
+
+                        markersCluster
+                            .addLayer(
+                                marker
+                            );
+
+                    }
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           FIREBASE CHILD CHANGED
+        ========================================================= */
+
+        onChildChanged(
+            pointsRef,
+            (snap) => {
+
+                const marker =
+                    markers[snap.key];
+
+
+                if (
+                    !marker
+                ) {
+
+                    return;
+
+                }
+
+
+                const d =
+                    snap.val();
+
+
+                const currentLL =
+                    marker.getLatLng();
+
+
+                if (
+                    Math.abs(
+                        currentLL.lat -
+                        Number(d.lat)
+                    ) >
+                    0.000001
+                    ||
+                    Math.abs(
+                        currentLL.lng -
+                        Number(d.lng)
+                    ) >
+                    0.000001
+                ) {
+
+                    marker.setLatLng(
+                        [
+                            Number(d.lat),
+                            Number(d.lng)
+                        ]
+                    );
+
+                }
+
+
+                /*
+                 * Başlık veya durum değiştiyse
+                 * ikonu yenile.
+                 */
+
+                const oldDurum =
+                    marker.stackData?.durum;
+
+
+                if (
+                    marker.myTitle !=
+                        d.title
+                    ||
+                    oldDurum !=
+                        d.durum
+                ) {
+
+                    marker.setIcon(
+                        createNumberIcon(
+                            d.title,
+                            d.durum
+                        )
+                    );
+
+                    marker.myTitle =
+                        d.title;
+
+                }
+
+
+                marker.myYear =
+                    d.yil || 2026;
+
+
+                /*
+                 * En önemlisi:
+                 * marker üzerindeki veri de güncelleniyor.
+                 *
+                 * Böylece pine tıklanınca
+                 * yeniden Firebase sorgusu
+                 * yapılmıyor.
+                 */
+
+                marker.stackData =
+                    d;
+
+
+                /*
+                 * Açık kart bu marker ise
+                 * kartı canlı güncelle.
+                 */
+
+                if (
+                    selectedStackKey ===
+                    snap.key
+                ) {
+
+                    populateStackCard(
+                        snap.key,
+                        d
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           FIREBASE CHILD REMOVED
+        ========================================================= */
+
+        onChildRemoved(
+            pointsRef,
+            (snap) => {
+
+                const marker =
+                    markers[snap.key];
+
+
+                if (
+                    marker
+                ) {
+
+                    markersCluster
+                        .removeLayer(
+                            marker
+                        );
+
+
+                    delete markers[
+                        snap.key
+                    ];
+
+
+                    if (
+                        selectedStackKey ===
+                        snap.key
+                    ) {
+
+                        closeStackCard();
+
+                        selectedStackKey =
+                            null;
+
+                        selectedStackData =
+                            null;
+
+                    }
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           ADD MARKER
+        ========================================================= */
+
+        const addMarkerBtn =
+            document
+            .getElementById(
+                "addMarkerBtn"
+            );
+
+
+        function cancelAddingMode() {
+
+            addingMarkerMode =
+                false;
+
+            tempLatLng =
+                null;
+
+
+            addMarkerBtn
+                .classList
+                .remove(
+                    "active"
+                );
+
+
+            addMarkerBtn.innerHTML =
+
+                '<svg viewBox="0 0 24 24">' +
+
+                '<path d="' +
+                'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z' +
+                '"/>' +
+
+                '</svg>';
+
+
+            map
+                .getContainer()
+                .classList
+                .remove(
+                    "crosshair-cursor-enabled"
+                );
+
+        }
+
+
+        addMarkerBtn
+            .addEventListener(
+                "click",
+                () => {
+
+                    addingMarkerMode =
+                        !addingMarkerMode;
+
+
+                    if (
+                        addingMarkerMode
+                    ) {
+
+                        addMarkerBtn
+                            .classList
+                            .add(
+                                "active"
+                            );
+
+
+                        addMarkerBtn.innerHTML =
+
+                            '<svg viewBox="0 0 24 24">' +
+
+                            '<path d="' +
+                            'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z' +
+                            '"/>' +
+
+                            '</svg>';
+
+
+                        map
+                            .getContainer()
+                            .classList
+                            .add(
+                                "crosshair-cursor-enabled"
+                            );
+
+
+                        if (
+                            isFocusMode
+                        ) {
+
+                            toggleFocusMode();
+
+                        }
+
+
+                        closeStackCard();
+
+                    }
+
+                    else {
+
+                        cancelAddingMode();
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           MARKER NUMBER COMMA
+        ========================================================= */
+
+        document
+            .getElementById(
+                "markerNumber"
+            )
+            .addEventListener(
+                "input",
+                (e) => {
+
+                    if (
+                        e.target.value.includes(",")
+                    ) {
+
+                        const pos =
+                            e.target.selectionStart;
+
+
+                        e.target.value =
+                            e.target.value
+                            .replace(
+                                /,/g,
+                                "."
+                            );
+
+
+                        if (
+                            pos !== null
+                        ) {
+
+                            e.target
+                                .setSelectionRange(
+                                    pos,
+                                    pos
+                                );
+
+                        }
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           ADD SAVE
+        ========================================================= */
+
+        document
+            .getElementById(
+                "btnAddSave"
+            )
+            .addEventListener(
+                "click",
+                () => {
+
+                    const val =
+                        document
+                        .getElementById(
+                            "markerNumber"
+                        )
+                        .value
+                        .trim();
+
+
+                    const selectedYear =
+                        document
+                        .getElementById(
+                            "markerYear"
+                        )
+                        .value;
+
+
+                    if (
+                        val &&
+                        tempLatLng
+                    ) {
+
+                        push(
+                            pointsRef,
+                            {
+
+                                lat:
+                                    tempLatLng.lat,
+
+                                lng:
+                                    tempLatLng.lng,
+
+                                title:
+                                    val,
+
+                                yil:
+                                    parseInt(
+                                        selectedYear
+                                    )
+
+                            }
+                        );
+
+
+                        document
+                            .getElementById(
+                                "addModal"
+                            )
+                            .style.display =
+                                'none';
+
+
+                        tempLatLng =
+                            null;
+
+
+                        cancelAddingMode();
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           ADD CANCEL
+        ========================================================= */
+
+        document
+            .getElementById(
+                "btnAddCancel"
+            )
+            .addEventListener(
+                "click",
+                () => {
+
+                    document
+                        .getElementById(
+                            "addModal"
+                        )
+                        .style.display =
+                            'none';
+
+
+                    cancelAddingMode();
+
+                }
+            );
+
+
+        /* =========================================================
+           DELETE CONFIRM
+        ========================================================= */
+
+        document
+            .getElementById(
+                "btnDeleteConfirm"
+            )
+            .addEventListener(
+                "click",
+                () => {
+
+                    if (
+                        markerToDelete
+                    ) {
+
+                        remove(
+                            ref(
+                                db,
+                                `points/${markerToDelete.key}`
+                            )
+                        );
+
+
+                        document
+                            .getElementById(
+                                "deleteModal"
+                            )
+                            .style.display =
+                                'none';
+
+
+                        markerToDelete =
+                            null;
+
+
+                        closeStackCard();
+
+                    }
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "btnDeleteCancel"
+            )
+            .addEventListener(
+                "click",
+                () => {
+
+                    document
+                        .getElementById(
+                            "deleteModal"
+                        )
+                        .style.display =
+                            'none';
+
+
+                    markerToDelete =
+                        null;
+
+                }
+            );
+
+
+        /* =========================================================
+           LOCK
+        ========================================================= */
+
+        document
+            .getElementById(
+                'lockBtn'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    isEditMode =
+                        !isEditMode;
+
+
+                    const btn =
+                        document
+                        .getElementById(
+                            'lockBtn'
+                        );
+
+
+                    btn
+                        .classList
+                        .toggle(
+                            'unlocked',
+                            isEditMode
+                        );
+
+
+                    document
+                        .getElementById(
+                            'map'
+                        )
+                        .classList
+                        .toggle(
+                            'map-edit-active',
+                            isEditMode
+                        );
+
+
+                    markersCluster
+                        .eachLayer(
+                            function(marker) {
+
+                                if (
+                                    isEditMode
+                                ) {
+
+                                    marker
+                                        .dragging
+                                        .enable();
+
+                                }
+
+                                else {
+
+                                    marker
+                                        .dragging
+                                        .disable();
+
+                                }
+
+                            }
+                        );
+
+
+                    const deleteBtn =
+                        document
+                        .getElementById(
+                            'btnPanelDelete'
+                        );
+
+
+                    if (
+                        deleteBtn
+                    ) {
+
+                        deleteBtn.style.display =
+                            isEditMode
+                            ? 'block'
+                            : 'none';
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           ARAMA
+           
+           ÇOK ÖNEMLİ:
+           
+           Burada artık marker.fire('click')
+           YOK.
+           
+           Yani:
+           
+           Arama → zoom + bounce
+           
+           Arama → KART AÇMAZ.
+        ========================================================= */
+
+        document
+            .getElementById(
+                "searchInput"
+            )
+            .addEventListener(
+                "input",
+                (e) => {
+
+                    if (
+                        e.target.value.includes(",")
+                    ) {
+
+                        const pos =
+                            e.target.selectionStart;
+
+
+                        e.target.value =
+                            e.target.value
+                            .replace(
+                                /,/g,
+                                "."
+                            );
+
+
+                        if (
+                            pos !== null
+                        ) {
+
+                            e.target
+                                .setSelectionRange(
+                                    pos,
+                                    pos
+                                );
+
+                        }
+
+                    }
+
+
+                    const val =
+                        e.target.value
+                        .trim();
+
+
+                    if (
+                        val === ""
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    /*
+                     * Arama sırasında Focus Mode açıksa
+                     * kapat.
+                     */
+
+                    if (
+                        isFocusMode
+                    ) {
+
+                        toggleFocusMode();
+
+                    }
+
+
+                    /*
+                     * Açık kart varsa kapat.
+                     *
+                     * Böylece arama yapınca kart
+                     * kendiliğinden açılmaz.
+                     */
+
+                    if (
+                        !navigationActive
+                    ) {
+
+                        closeStackCard();
+
+                    }
+
+
+                    /*
+                     * İstif No eşleşmesi
+                     */
+
+                    for (
+                        let key in markers
+                    ) {
+
+                        const marker =
+                            markers[key];
+
+
+                        if (
+                            marker.myTitle ==
+                            val
+                        ) {
+
+                            /*
+                             * Cluster içinden markerı
+                             * görünür hale getir.
+                             */
+
+                            markersCluster
+                                .zoomToShowLayer(
+                                    marker,
+                                    function() {
+
+                                        /*
+                                         * Kart AÇMIYORUZ.
+                                         *
+                                         * Sadece:
+                                         * - aktif yap
+                                         * - bounce yap
+                                         */
+
+                                        if (
+                                            lastActiveMarker &&
+                                            lastActiveMarker !== marker
+                                        ) {
+
+                                            const oldEl =
+                                                lastActiveMarker
+                                                .getElement();
+
+
+                                            if (
+                                                oldEl
+                                            ) {
+
+                                                oldEl
+                                                    .querySelector(
+                                                        '.pin-marker'
+                                                    )
+                                                    ?.classList
+                                                    .remove(
+                                                        'active'
+                                                    );
+
+
+                                                oldEl
+                                                    .querySelector(
+                                                        '.pin-number'
+                                                    )
+                                                    ?.classList
+                                                    .remove(
+                                                        'active'
+                                                    );
+
+
+                                                oldEl
+                                                    .querySelector(
+                                                        '.pin-wrapper'
+                                                    )
+                                                    ?.classList
+                                                    .remove(
+                                                        'bounce-anim'
+                                                    );
+
+                                            }
+
+                                        }
+
+
+                                        const el =
+                                            marker
+                                            .getElement();
+
+
+                                        if (
+                                            el
+                                        ) {
+
+                                            el
+                                                .querySelector(
+                                                    '.pin-marker'
+                                                )
+                                                ?.classList
+                                                .add(
+                                                    'active'
+                                                );
+
+
+                                            el
+                                                .querySelector(
+                                                    '.pin-number'
+                                                )
+                                                ?.classList
+                                                .add(
+                                                    'active'
+                                                );
+
+
+                                            el
+                                                .querySelector(
+                                                    '.pin-wrapper'
+                                                )
+                                                ?.classList
+                                                .add(
+                                                    'bounce-anim'
+                                                );
+
+                                        }
+
+
+                                        lastActiveMarker =
+                                            marker;
+
+
+                                        currentTargetLatLng =
+                                            marker.getLatLng();
+
+
+                                        /*
+                                         * Sadece haritada
+                                         * hedefe odaklan.
+                                         */
+
+                                        map.setView(
+                                            marker.getLatLng(),
+                                            Math.max(
+                                                map.getZoom(),
+                                                18
+                                            ),
+                                            {
+                                                animate:
+                                                    true
+                                            }
+                                        );
+
+                                    }
+                                );
+
+
+                            break;
+
+                        }
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           EXPORT
+        ========================================================= */
+
+        document
+            .getElementById(
+                'exportBtn'
+            )
+            .addEventListener(
+                'click',
+                async () => {
+
+                    try {
+
+                        const snap =
+                            await get(
+                                pointsRef
+                            );
+
+
+                        let csv =
+                            "ID;No;Yil;Lat;Lng;Adet;Hacim;AgacTuru;BoyKalinlik;Sinif;Tarih;UrunCinsi\n";
+
+
+                        snap.forEach(
+                            c => {
+
+                                const v =
+                                    c.val();
+
+
+                                csv +=
+
+                                    `${c.key};` +
+
+                                    `${v.title || ""};` +
+
+                                    `${v.yil || 2026};` +
+
+                                    `${v.lat || ""};` +
+
+                                    `${v.lng || ""};` +
+
+                                    `${v.adet || ""};` +
+
+                                    `${v.hacim || ""};` +
+
+                                    `${v.agacTuru || ""};` +
+
+                                    `${v.boyKalinlik || ""};` +
+
+                                    `${v.sinif || ""};` +
+
+                                    `${v.tarih || ""};` +
+
+                                    `${v.urunCinsi || ""}\n`;
+
+                            }
+                        );
+
+
+                        const blob =
+                            new Blob(
+                                [csv],
+                                {
+                                    type:
+                                        'text/csv;charset=utf-8;'
+                                }
+                            );
+
+
+                        const link =
+                            document
+                            .createElement(
+                                "a"
+                            );
+
+
+                        link.href =
+                            URL.createObjectURL(
+                                blob
+                            );
+
+
+                        link.download =
+                            `OrmanDepo_Data_${new Date().toLocaleDateString('tr-TR')}.csv`;
+
+
+                        link.click();
+
+
+                        URL.revokeObjectURL(
+                            link.href
+                        );
+
+                    }
+
+                    catch (err) {
+
+                        alert(
+                            "Aktarım hatası: " +
+                            err.message
+                        );
+
+                    }
+
+                }
+            );
+
+
+    </script>
+
 </body>
 </html>
