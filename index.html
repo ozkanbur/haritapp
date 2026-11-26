@@ -6,8 +6,8 @@
     <title>Depo Navigasyon - Orman Endüstri 3.0</title>
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 
     <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
 
@@ -1577,8 +1577,8 @@
             }
 
             /*
-             * Mobilde kart açıkken alt navigasyon panelini
-             * ayrıca göstermiyoruz.
+- Mobilde kart açıkken alt navigasyon panelini
+- ayrıca göstermiyoruz.
              */
             #bottomNavPanel {
                 display: none !important;
@@ -2501,7 +2501,7 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
 
     <script type="module">
@@ -3397,13 +3397,13 @@
 
 
             /*
-             * Silme butonu:
+- Silme butonu:
              *
-             * Sadece "Kullanıcı Girişi" ve
-             * "Yönetici Girişi" yapıldığında
-             * gösterilir.
+- Sadece "Kullanıcı Girişi" ve
+- "Yönetici Girişi" yapıldığında
+- gösterilir.
              *
-             * Misafir modunda hiç gösterilmez.
+- Misafir modunda hiç gösterilmez.
              */
 
             const deleteBtn =
@@ -3569,8 +3569,8 @@
 
 
             /*
-             * Haritadan pin seçildiğinde
-             * kart açılır.
+- Haritadan pin seçildiğinde
+- kart açılır.
              */
 
             populateStackCard(
@@ -3580,7 +3580,7 @@
 
 
             /*
-             * Haritada hedefe yaklaş.
+- Haritada hedefe yaklaş.
              */
 
             map.setView(
@@ -3593,8 +3593,8 @@
 
 
             /*
-             * Eski alt paneli masaüstünde
-             * de kartla çakıştırmıyoruz.
+- Eski alt paneli masaüstünde
+- de kartla çakıştırmıyoruz.
              */
 
             document
@@ -3608,8 +3608,8 @@
 
 
             /*
-             * Eski panel state'i
-             * yine güncel tutuluyor.
+- Eski panel state'i
+- yine güncel tutuluyor.
              */
 
             document
@@ -3650,7 +3650,7 @@
 
 
             /*
-             * Silme butonu
+- Silme butonu
              */
 
             const deleteBtn =
@@ -3689,7 +3689,7 @@
 
 
             /*
-             * Yıl düzenleme
+- Yıl düzenleme
              */
 
             const editYearBtn =
@@ -3785,11 +3785,11 @@
 
 
             /*
-             * Marker üzerinde Firebase'den
-             * gelen ham veriyi saklıyoruz.
+- Marker üzerinde Firebase'den
+- gelen ham veriyi saklıyoruz.
              *
-             * Bu veri marker başına sadece
-             * bir JS objesi olduğundan hafiftir.
+- Bu veri marker başına sadece
+- bir JS objesi olduğundan hafiftir.
              */
 
             marker.stackData =
@@ -3856,10 +3856,10 @@
 
 
                     /*
-                     * KRİTİK:
+- KRİTİK:
                      *
-                     * PIN TIKLAMASI =
-                     * KART AÇ
+- PIN TIKLAMASI =
+- KART AÇ
                      */
 
                     if (
@@ -4066,10 +4066,10 @@
 
 
             /*
-             * Kart açık kalır.
+- Kart açık kalır.
              *
-             * Kullanıcı navigasyonu bitirdiğinde
-             * istif kartını görmeye devam eder.
+- Kullanıcı navigasyonu bitirdiğinde
+- istif kartını görmeye devam eder.
              */
 
         }
@@ -5168,8 +5168,8 @@
 
 
                 /*
-                 * Başlık veya durum değiştiyse
-                 * ikonu yenile.
+- Başlık veya durum değiştiyse
+- ikonu yenile.
                  */
 
                 const oldDurum =
@@ -5202,12 +5202,12 @@
 
 
                 /*
-                 * En önemlisi:
-                 * marker üzerindeki veri de güncelleniyor.
+- En önemlisi:
+- marker üzerindeki veri de güncelleniyor.
                  *
-                 * Böylece pine tıklanınca
-                 * yeniden Firebase sorgusu
-                 * yapılmıyor.
+- Böylece pine tıklanınca
+- yeniden Firebase sorgusu
+- yapılmıyor.
                  */
 
                 marker.stackData =
@@ -5215,8 +5215,8 @@
 
 
                 /*
-                 * Açık kart bu marker ise
-                 * kartı canlı güncelle.
+- Açık kart bu marker ise
+- kartı canlı güncelle.
                  */
 
                 if (
@@ -5767,8 +5767,8 @@
 
 
                     /*
-                     * Arama sırasında Focus Mode açıksa
-                     * kapat.
+- Arama sırasında Focus Mode açıksa
+- kapat.
                      */
 
                     if (
@@ -5781,10 +5781,10 @@
 
 
                     /*
-                     * Açık kart varsa kapat.
+- Açık kart varsa kapat.
                      *
-                     * Böylece arama yapınca kart
-                     * kendiliğinden açılmaz.
+- Böylece arama yapınca kart
+- kendiliğinden açılmaz.
                      */
 
                     if (
@@ -5797,7 +5797,7 @@
 
 
                     /*
-                     * İstif No eşleşmesi
+- İstif No eşleşmesi
                      */
 
                     for (
@@ -5814,8 +5814,8 @@
                         ) {
 
                             /*
-                             * Cluster içinden markerı
-                             * görünür hale getir.
+- Cluster içinden markerı
+- görünür hale getir.
                              */
 
                             markersCluster
@@ -5824,11 +5824,11 @@
                                     function() {
 
                                         /*
-                                         * Kart AÇMIYORUZ.
+- Kart AÇMIYORUZ.
                                          *
-                                         * Sadece:
-                                         * - aktif yap
-                                         * - bounce yap
+- Sadece:
+- - aktif yap
+- - bounce yap
                                          */
 
                                         if (
@@ -5929,8 +5929,8 @@
 
 
                                         /*
-                                         * Sadece haritada
-                                         * hedefe odaklan.
+- Sadece haritada
+- hedefe odaklan.
                                          */
 
                                         map.setView(
