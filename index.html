@@ -2,12 +2,12 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Depo Navigasyon - Orman Endüstri 3.0</title>
 
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" integrity="sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous" />
 
     <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
 
@@ -1589,13 +1589,198 @@
             }
         }
 
+
+        /* =========================================================
+           v8: AYARLAR, KURULUM, BİLDİRİM
+        ========================================================= */
+
+        .ayar-icerik {
+            max-width: 420px;
+            max-height: 88vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .ayar-baslik {
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .ayar-not {
+            font-size: 14px;
+            line-height: 1.45;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 15px;
+        }
+
+        .ayar-bolum {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 14px;
+            margin-bottom: 14px;
+        }
+
+        .ayar-bolum h3 {
+            font-size: 15px;
+            font-weight: 800;
+            margin: 6px 0 10px;
+        }
+
+        .ayar-etiket {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 5px;
+        }
+
+        .ayar-satir {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .ayar-kucuk {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Satoshi', sans-serif;
+        }
+
+        .ayar-liste {
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+
+        .ayar-oge {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .ayar-oge .ad {
+            flex-basis: 100%;
+            font-weight: 700;
+        }
+
+        .ayar-oge .rozet {
+            font-weight: 500;
+            color: rgba(255,255,255,0.55);
+            font-size: 13px;
+        }
+
+        .ayar-oge.pasif .ad {
+            opacity: 0.5;
+        }
+
+        .ayar-oge button {
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: wait;
+        }
+
+        .btn-setup {
+            display: none;
+            background: rgba(22,163,74,0.2);
+            color: #86efac;
+            border: 1px solid rgba(22,163,74,0.4);
+        }
+
+        #settingsBtn {
+            top: 200px;
+            background: #334155;
+        }
+
+        .stack-edit-btn {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border-radius: 14px;
+            background: rgba(59,130,246,0.13);
+            border: 1px solid rgba(59,130,246,0.3);
+            color: #93c5fd;
+            font-family: 'Satoshi', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: none;
+        }
+
+        .stack-card-header {
+            padding-right: 34px;
+        }
+
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%) translateY(20px);
+            max-width: 90vw;
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: #0f172a;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.12);
+            z-index: 7000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s;
+            text-align: center;
+        }
+
+        #toast.goster {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        #toast.hata {
+            background: #7f1d1d;
+        }
+
+        @media (max-width: 700px) {
+
+            .stack-card-inner {
+                background: rgba(15,23,42,0.97);
+                backdrop-filter: none;
+            }
+
+            .leaflet-control-zoom {
+                display: none;
+            }
+
+            #toast {
+                bottom: auto;
+                top: 70px;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
     <div id="versionTag">
-        v7.0 İstif Bilgi Kartı
+        v8.0 Güvenli Giriş
     </div>
 
 
@@ -1642,7 +1827,7 @@
 
 
             <button
-                id="btnUser"
+                id="btnLogin"
                 class="login-btn btn-user">
 
                 <svg
@@ -1655,15 +1840,15 @@
                 </svg>
 
                 <span>
-                    Kullanıcı Girişi Yap
+                    Giriş Yap
                 </span>
 
             </button>
 
 
             <button
-                id="btnAdmin"
-                class="login-btn btn-admin">
+                id="btnSetup"
+                class="login-btn btn-setup">
 
                 <svg
                     style="width:20px;height:20px;fill:currentColor"
@@ -1675,14 +1860,14 @@
                 </svg>
 
                 <span>
-                    Yönetici Girişi Yap
+                    İlk Kurulum: Yönetici Oluştur
                 </span>
 
             </button>
 
 
             <div class="version-text">
-                v7.0 — İstif Bilgi Kartı
+                v8.0 — Güvenli Giriş
             </div>
 
         </div>
@@ -1714,13 +1899,15 @@
                 id="authUsername"
                 class="auth-input"
                 placeholder="Kullanıcı Adı"
-                autocapitalize="none">
+                autocapitalize="none"
+                autocomplete="username">
 
             <input
                 type="password"
                 id="authPassword"
                 class="auth-input"
-                placeholder="Şifre">
+                placeholder="Şifre"
+                autocomplete="current-password">
 
             <div
                 id="authError"
@@ -1765,6 +1952,7 @@
 
         <button
             id="locateBtn"
+        aria-label="Konumumu göster"
             class="locate-btn"
             title="Konumumu Göster">
 
@@ -1792,6 +1980,7 @@
 
         <button
             id="focusBtn"
+        aria-label="Odak modu"
             class="focus-btn"
             title="Sadece Bunu Göster">
 
@@ -1815,6 +2004,7 @@
 
     <button
         id="addMarkerBtn"
+        aria-label="Yeni istif ekle"
         class="action-btn"
         title="Yeni Ekle">
 
@@ -1830,6 +2020,7 @@
 
     <button
         id="lockBtn"
+        aria-label="Düzenleme kilidi"
         class="action-btn"
         title="Düzenleme Kilidi">
 
@@ -1845,6 +2036,7 @@
 
     <button
         id="exportBtn"
+        aria-label="Excel'e aktar"
         class="action-btn"
         title="Excel'e Aktar">
 
@@ -1852,6 +2044,22 @@
 
             <path
                 d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-3H8v3H6V8h2v2h1V8h2v8zm5-1.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zm-3-3v1.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V11c0-1.66-1.34-3-3-3s-3 1.34-3 3v3h1.5v-3c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v1.5c0 .83-.67 1.5-1.5 1.5s-1.5-1.12-1.5-2.5V11h1.5v2.5z"/>
+
+        </svg>
+
+    </button>
+
+
+    <button
+        id="settingsBtn"
+        class="action-btn"
+        title="Ayarlar"
+        aria-label="Ayarlar">
+
+        <svg viewBox="0 0 24 24">
+
+            <path
+                d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54A.48.48 0 0 0 13.9 2h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.7 8.47a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.07.63-.07.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.3.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
 
         </svg>
 
@@ -1868,6 +2076,7 @@
 
             <button
                 id="stackCardClose"
+        aria-label="Kartı kapat"
                 class="stack-close"
                 title="Kapat">
 
@@ -2076,6 +2285,15 @@
 
 
             <button
+                id="cardEditButton"
+                class="stack-edit-btn">
+
+                BİLGİLERİ DÜZENLE
+
+            </button>
+
+
+            <button
                 id="cardDeleteButton"
                 class="stack-delete-btn">
 
@@ -2234,13 +2452,6 @@
                             cursor:pointer;
                         ">
 
-                        <option value="2026">
-                            2026 (Aktif)
-                        </option>
-
-                        <option value="2025">
-                            2025 (Devir)
-                        </option>
 
                     </select>
 
@@ -2283,8 +2494,7 @@
                     id="markerNumber"
                     placeholder="Örn: 250"
                     autocomplete="off"
-                    inputmode="decimal"
-                    pattern="[0-9.]*"
+                    inputmode="numeric"
                     lang="en-US"
                     style="margin-bottom:0;">
 
@@ -2378,13 +2588,6 @@
                             cursor:pointer;
                         ">
 
-                        <option value="2026">
-                            2026 (Aktif)
-                        </option>
-
-                        <option value="2025">
-                            2025 (Devir)
-                        </option>
 
                     </select>
 
@@ -2462,7 +2665,8 @@
                     color:rgba(255,255,255,0.7);
                 ">
 
-                Bu istifi silmek istediğinize emin misiniz?
+                <b>İstif <span id="deleteStackNo"></span></b> silinecek.
+                Yönetici gerekirse Ayarlar'dan geri alabilir.
 
             </p>
 
@@ -2493,15 +2697,199 @@
 
 
     <!-- =========================================================
+         İLK KURULUM (yalnız henüz yönetici yokken)
+    ========================================================= -->
+
+    <div
+        id="setupModal"
+        class="modal">
+
+        <div class="modal-content ayar-icerik">
+
+            <h2 class="ayar-baslik">İlk Kurulum</h2>
+
+            <p class="ayar-not">
+                Yönetici hesabını oluştur. Şifreyi sen belirle ya da
+                "Güçlü şifre üret" ile üret, kopyala ve güvenli bir yere kaydet.
+                Bu ekran yönetici oluşunca bir daha görünmez.
+            </p>
+
+            <input
+                type="text"
+                id="setupUsername"
+                placeholder="Yönetici kullanıcı adı"
+                autocapitalize="none"
+                autocomplete="username">
+
+            <input
+                type="password"
+                id="setupPassword"
+                placeholder="Şifre (en az 10 karakter)"
+                autocomplete="new-password">
+
+            <input
+                type="password"
+                id="setupPassword2"
+                placeholder="Şifre tekrar"
+                autocomplete="new-password">
+
+            <div class="ayar-satir">
+                <button type="button" id="btnSetupUret" class="ayar-kucuk">Güçlü şifre üret</button>
+                <button type="button" id="btnSetupKopyala" class="ayar-kucuk">Kopyala</button>
+            </div>
+
+            <div id="setupError" class="error-msg"></div>
+
+            <div class="modal-buttons">
+                <button id="btnSetupCancel" class="btn-cancel">İptal</button>
+                <button id="btnSetupSave" class="btn-save">Yöneticiyi oluştur</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         AYARLAR
+    ========================================================= -->
+
+    <div
+        id="settingsModal"
+        class="modal">
+
+        <div class="modal-content ayar-icerik">
+
+            <h2 class="ayar-baslik">Ayarlar</h2>
+
+            <p id="ayarHesap" class="ayar-not"></p>
+
+            <div id="ayarSifreBolum" class="ayar-bolum">
+
+                <h3>Şifremi değiştir</h3>
+
+                <input type="password" id="sifreMevcut" placeholder="Mevcut şifre" autocomplete="current-password">
+                <input type="password" id="sifreYeni" placeholder="Yeni şifre (en az 10 karakter)" autocomplete="new-password">
+                <input type="password" id="sifreYeni2" placeholder="Yeni şifre tekrar" autocomplete="new-password">
+
+                <div class="ayar-satir">
+                    <button type="button" id="btnSifreUret" class="ayar-kucuk">Güçlü şifre üret</button>
+                    <button type="button" id="btnSifreKaydet" class="btn-save">Şifreyi kaydet</button>
+                </div>
+
+            </div>
+
+            <div id="ayarAdminBolum" class="ayar-bolum">
+
+                <h3>Kullanıcılar</h3>
+
+                <div id="kullaniciListesi" class="ayar-liste"></div>
+
+                <h3>Kullanıcı ekle</h3>
+
+                <input type="text" id="yeniKullaniciAdi" placeholder="Kullanıcı adı" autocapitalize="none" autocomplete="off">
+
+                <select id="yeniKullaniciRol">
+                    <option value="user">Depo kullanıcısı</option>
+                    <option value="admin">Yönetici</option>
+                </select>
+
+                <input type="text" id="yeniKullaniciSifre" placeholder="Şifre (en az 10 karakter)" autocapitalize="none" autocomplete="off">
+
+                <div class="ayar-satir">
+                    <button type="button" id="btnYeniSifreUret" class="ayar-kucuk">Güçlü şifre üret</button>
+                    <button type="button" id="btnKullaniciEkle" class="btn-save">Ekle</button>
+                </div>
+
+                <h3>Yedek ve silinenler</h3>
+
+                <div class="ayar-satir">
+                    <button type="button" id="btnYedekIndir" class="ayar-kucuk">Yedek indir</button>
+                    <button type="button" id="btnSilinenleriGoster" class="ayar-kucuk">Silinen istifler</button>
+                </div>
+
+                <div id="silinenListesi" class="ayar-liste"></div>
+
+            </div>
+
+            <div class="modal-buttons">
+                <button id="btnCikis" class="btn-cancel">Çıkış yap</button>
+                <button id="btnSettingsClose" class="btn-save">Kapat</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         İSTİF DÜZENLE
+    ========================================================= -->
+
+    <div
+        id="editStackModal"
+        class="modal">
+
+        <div class="modal-content ayar-icerik">
+
+            <h2 class="ayar-baslik">İstif Bilgileri</h2>
+
+            <label class="ayar-etiket" for="duzNumara">İstif No</label>
+            <input type="text" id="duzNumara" inputmode="numeric" autocomplete="off">
+
+            <label class="ayar-etiket" for="duzAgacTuru">Ağaç türü</label>
+            <input type="text" id="duzAgacTuru" maxlength="60">
+
+            <label class="ayar-etiket" for="duzUrunCinsi">Ürün cinsi</label>
+            <input type="text" id="duzUrunCinsi" maxlength="60">
+
+            <label class="ayar-etiket" for="duzAdet">Adet</label>
+            <input type="text" id="duzAdet" inputmode="decimal" maxlength="60">
+
+            <label class="ayar-etiket" for="duzHacim">Hacim (m³)</label>
+            <input type="text" id="duzHacim" inputmode="decimal" maxlength="60">
+
+            <label class="ayar-etiket" for="duzSinif">Sınıf</label>
+            <input type="text" id="duzSinif" maxlength="60">
+
+            <label class="ayar-etiket" for="duzBoyKalinlik">Boy / Kalınlık</label>
+            <input type="text" id="duzBoyKalinlik" maxlength="60">
+
+            <label class="ayar-etiket" for="duzTarih">Tarih</label>
+            <input type="text" id="duzTarih" maxlength="60">
+
+            <label class="ayar-etiket" for="duzDurum">Durum</label>
+            <select id="duzDurum">
+                <option value="">Tam</option>
+                <option value="yarim">Yarım</option>
+            </select>
+
+            <div class="modal-buttons">
+                <button id="btnEditStackCancel" class="btn-cancel">İptal</button>
+                <button id="btnEditStackSave" class="btn-save">Kaydet</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="toast"
+        role="status"
+        aria-live="polite"></div>
+
+
+    <!-- =========================================================
          MAP
     ========================================================= -->
 
     <div id="map"></div>
 
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 
-    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
 
 
     <script type="module">
@@ -2524,6 +2912,21 @@
             get
         }
         from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+
+        import {
+            getAuth,
+            initializeAuth,
+            inMemoryPersistence,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged,
+            updatePassword,
+            reauthenticateWithCredential,
+            EmailAuthProvider
+        }
+        from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 
         /* =========================================================
@@ -2609,12 +3012,205 @@
 
 
         /* =========================================================
+           KİMLİK DOĞRULAMA VE YARDIMCI ARAÇLAR
+           Şifreler kodda tutulmaz. Giriş Firebase Authentication
+           ile yapılır, rol bilgisi veritabanında users/{uid}
+           altında durur. Kurallar: database.rules.json
+        ========================================================= */
+
+        const auth =
+            getAuth(app);
+
+        // Kullanıcı adları Firebase'de bu alan adıyla e-postaya çevrilir.
+        // Bu adreslere posta gitmez; yalnızca hesap kimliği olarak kullanılır.
+        const KULLANICI_ALAN_ADI =
+            "appharita.firebaseapp.com";
+
+        const AKTIF_YIL =
+            new Date().getFullYear();
+
+        // Yıl bilgisi olmayan eski kayıtlar 2026 kaydı sayılır.
+        const YILSIZ_KAYIT_YILI =
+            2026;
+
+        const SIFRE_EN_AZ =
+            10;
+
+        let aktifKullanici = null;
+
+        let girisIslemi = false;
+
+        let veriAkisiBasladi = false;
+
+        let ikincilAuth = null;
+
+
+        function escapeHtml(deger) {
+            return String(deger ?? "").replace(
+                /[&<>"']/g,
+                c => ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[c])
+            );
+        }
+
+
+        let toastZamanlayici = null;
+
+        function bildir(mesaj, tip) {
+            const el = document.getElementById("toast");
+            if (!el) {
+                return;
+            }
+            el.textContent = mesaj;
+            el.classList.toggle("hata", tip === "hata");
+            el.classList.add("goster");
+            clearTimeout(toastZamanlayici);
+            toastZamanlayici = setTimeout(
+                () => el.classList.remove("goster"),
+                tip === "hata" ? 5000 : 3200
+            );
+        }
+
+
+        function hataMesaji(e) {
+            const kod = (e && e.code) || "";
+            const mesajlar = {
+                "auth/invalid-credential": "Hatalı kullanıcı adı veya şifre.",
+                "auth/invalid-login-credentials": "Hatalı kullanıcı adı veya şifre.",
+                "auth/wrong-password": "Hatalı kullanıcı adı veya şifre.",
+                "auth/user-not-found": "Hatalı kullanıcı adı veya şifre.",
+                "auth/invalid-email": "Kullanıcı adı geçersiz.",
+                "auth/too-many-requests": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.",
+                "auth/network-request-failed": "İnternet bağlantısı yok gibi görünüyor.",
+                "auth/operation-not-allowed": "Firebase'de E-posta/Şifre girişi henüz açılmamış.",
+                "auth/configuration-not-found": "Firebase'de E-posta/Şifre girişi henüz açılmamış.",
+                "auth/admin-restricted-operation": "Firebase'de yeni hesap açma kapalı.",
+                "auth/email-already-in-use": "Bu kullanıcı adı zaten kullanılıyor.",
+                "auth/weak-password": "Şifre çok zayıf.",
+                "auth/requires-recent-login": "Güvenlik için çıkış yapıp tekrar giriş yapın."
+            };
+            if (mesajlar[kod]) {
+                return mesajlar[kod];
+            }
+            const metin = String((e && e.message) || e || "");
+            if (
+                kod === "PERMISSION_DENIED" ||
+                metin.includes("PERMISSION_DENIED") ||
+                metin.toLowerCase().includes("permission denied")
+            ) {
+                return "Bu işlem için yetkiniz yok.";
+            }
+            return "Bir hata oluştu: " + metin;
+        }
+
+
+        function kullaniciAdiDuzenle(deger) {
+            const tr = {
+                "ç": "c", "ğ": "g", "ı": "i", "İ": "i", "ö": "o", "ş": "s", "ü": "u",
+                "Ç": "c", "Ğ": "g", "Ö": "o", "Ş": "s", "Ü": "u"
+            };
+            return String(deger || "")
+                .trim()
+                .replace(/[çğıİöşüÇĞÖŞÜ]/g, h => tr[h])
+                .toLowerCase()
+                .replace(/[^a-z0-9_-]/g, "")
+                .slice(0, 24);
+        }
+
+
+        function kullaniciEposta(ad, ek) {
+            return ad + (ek ? "." + ek : "") + "@" + KULLANICI_ALAN_ADI;
+        }
+
+
+        // İstif numarası: yalnız harf, rakam ve tire.
+        function numaraDuzenle(deger) {
+            return String(deger || "")
+                .toUpperCase()
+                .replace(/[^0-9A-Z-]/g, "")
+                .slice(0, 12);
+        }
+
+
+        // Arama ve tekrar kontrolü için: yalnız harf ve rakam.
+        function numaraNormal(deger) {
+            return String(deger ?? "")
+                .toUpperCase()
+                .replace(/[^0-9A-Z]/g, "");
+        }
+
+
+        function rastgeleSifre(uzunluk = 16) {
+            const harfler =
+                "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#%*?";
+            const dizi = new Uint32Array(uzunluk);
+            crypto.getRandomValues(dizi);
+            return Array.from(
+                dizi,
+                x => harfler[x % harfler.length]
+            ).join("");
+        }
+
+
+        function tarihEtiketi() {
+            const t = new Date();
+            const iki = n => String(n).padStart(2, "0");
+            return t.getFullYear() + "-" + iki(t.getMonth() + 1) + "-" + iki(t.getDate());
+        }
+
+
+        function dosyaIndir(icerik, dosyaAdi, tur) {
+            const blob = new Blob([icerik], { type: tur });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = dosyaAdi;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        }
+
+
+        function deger(id) {
+            return document.getElementById(id).value;
+        }
+
+
+        async function adminVarMi() {
+            const snap = await get(ref(db, "meta/adminUid"));
+            return snap.exists();
+        }
+
+
+        async function rolYukle(user) {
+            const snap = await get(ref(db, "users/" + user.uid));
+            const k = snap.val();
+            if (
+                !k ||
+                k.aktif !== true ||
+                (k.rol !== "admin" && k.rol !== "user")
+            ) {
+                return null;
+            }
+            return {
+                uid: user.uid,
+                kullaniciAdi: k.kullaniciAdi,
+                rol: k.rol
+            };
+        }
+
+
+        /* =========================================================
            STATE
         ========================================================= */
 
         let userRole = null;
 
-        let targetRole = null;
 
         let isEditMode = false;
 
@@ -2834,221 +3430,172 @@
 
         /* =========================================================
            LOGIN
+           Giriş Firebase Authentication ile yapılır.
         ========================================================= */
 
-        function openAuthModal(role) {
-
-            targetRole =
-                role;
-
-            document
-                .getElementById(
-                    'authModal'
-                )
-                .style.display =
-                    'flex';
-
-
-            document
-                .getElementById(
-                    'authTitle'
-                )
-                .innerText =
-                    role === 'admin'
-                    ? 'Yönetici Girişi'
-                    : 'Kullanıcı Girişi';
-
-
-            document
-                .getElementById(
-                    'authError'
-                )
-                .style.display =
-                    'none';
-
-
-            document
-                .getElementById(
-                    'authUsername'
-                )
-                .value =
-                    '';
-
-
-            document
-                .getElementById(
-                    'authPassword'
-                )
-                .value =
-                    '';
-
-
-            document
-                .getElementById(
-                    'authUsername'
-                )
-                .focus();
-
+        function openAuthModal() {
+            document.getElementById("authModal").style.display = "flex";
+            document.getElementById("authError").style.display = "none";
+            document.getElementById("authUsername").value = "";
+            document.getElementById("authPassword").value = "";
+            document.getElementById("authUsername").focus();
         }
 
 
-        function attemptLogin() {
-
-            const u =
-                document
-                .getElementById(
-                    'authUsername'
-                )
-                .value
-                .trim();
+        function girisHatasiGoster(mesaj) {
+            const el = document.getElementById("authError");
+            el.innerText = mesaj;
+            el.style.display = "block";
+        }
 
 
-            const p =
-                document
-                .getElementById(
-                    'authPassword'
-                )
-                .value
-                .trim();
-
-
-            if (
-                targetRole === 'user' &&
-                u === 'depo' &&
-                p === '1234'
-            ) {
-
-                userRole =
-                    'user';
-
-                initAppLayout();
-
+        async function attemptLogin() {
+            const ad = kullaniciAdiDuzenle(deger("authUsername"));
+            const sifre = deger("authPassword");
+            if (!ad || !sifre) {
+                girisHatasiGoster("Kullanıcı adı ve şifre gerekli.");
+                return;
             }
-
-            else if (
-                targetRole === 'admin' &&
-                u === 'admin' &&
-                p === '1940'
-            ) {
-
-                userRole =
-                    'admin';
-
-                initAppLayout();
-
+            const btn = document.getElementById("btnAuthLogin");
+            btn.disabled = true;
+            girisIslemi = true;
+            try {
+                const kayit = await get(ref(db, "usernames/" + ad));
+                const email = kayit.exists() && kayit.val().email
+                    ? kayit.val().email
+                    : kullaniciEposta(ad);
+                const cred = await signInWithEmailAndPassword(auth, email, sifre);
+                const k = await rolYukle(cred.user);
+                if (!k) {
+                    await signOut(auth);
+                    girisHatasiGoster("Bu hesap pasif ya da yetkisiz. Yöneticiye başvurun.");
+                    return;
+                }
+                girisiTamamla(k);
             }
-
-            else {
-
-                document
-                    .getElementById(
-                        'authError'
-                    )
-                    .style.display =
-                        'block';
-
+            catch (e) {
+                girisHatasiGoster(hataMesaji(e));
             }
+            finally {
+                btn.disabled = false;
+                girisIslemi = false;
+            }
+        }
 
+
+        function girisiTamamla(k) {
+            aktifKullanici = k;
+            userRole = k.rol;
+            initAppLayout();
+            bildir("Hoş geldin, " + k.kullaniciAdi);
+        }
+
+
+        /* İlk kurulum: henüz yönetici yokken bir kez yapılır. */
+
+        function setupHatasi(mesaj) {
+            const el = document.getElementById("setupError");
+            el.innerText = mesaj;
+            el.style.display = "block";
+        }
+
+
+        async function ilkKurulumYap() {
+            const ad = kullaniciAdiDuzenle(deger("setupUsername"));
+            const s1 = deger("setupPassword");
+            const s2 = deger("setupPassword2");
+            document.getElementById("setupError").style.display = "none";
+            if (ad.length < 3) {
+                setupHatasi("Kullanıcı adı en az 3 harf ya da rakam olmalı.");
+                return;
+            }
+            if (s1.length < SIFRE_EN_AZ) {
+                setupHatasi("Şifre en az " + SIFRE_EN_AZ + " karakter olmalı.");
+                return;
+            }
+            if (s1 !== s2) {
+                setupHatasi("İki şifre aynı değil.");
+                return;
+            }
+            const btn = document.getElementById("btnSetupSave");
+            btn.disabled = true;
+            girisIslemi = true;
+            try {
+                if (await adminVarMi()) {
+                    setupHatasi("Yönetici zaten oluşturulmuş. Giriş Yap ile girin.");
+                    return;
+                }
+                const email = kullaniciEposta(ad);
+                let cred;
+                try {
+                    cred = await createUserWithEmailAndPassword(auth, email, s1);
+                }
+                catch (e) {
+                    // Önceki deneme yarıda kaldıysa hesap açılmış olabilir.
+                    if (e && e.code === "auth/email-already-in-use") {
+                        cred = await signInWithEmailAndPassword(auth, email, s1);
+                    }
+                    else {
+                        throw e;
+                    }
+                }
+                const uid = cred.user.uid;
+                await update(ref(db), {
+                    ["users/" + uid]: {
+                        kullaniciAdi: ad,
+                        rol: "admin",
+                        aktif: true,
+                        olusturma: Date.now()
+                    },
+                    ["usernames/" + ad]: {
+                        email: email,
+                        uid: uid
+                    },
+                    "meta/adminUid": uid
+                });
+                document.getElementById("btnSetup").style.display = "none";
+                girisiTamamla({ uid: uid, kullaniciAdi: ad, rol: "admin" });
+            }
+            catch (e) {
+                if (auth.currentUser) {
+                    try { await signOut(auth); } catch (x) {}
+                }
+                setupHatasi(hataMesaji(e));
+            }
+            finally {
+                btn.disabled = false;
+                girisIslemi = false;
+            }
         }
 
 
         function initAppLayout() {
 
-            document
-                .getElementById(
-                    'loginScreen'
-                )
-                .style.display =
-                    'none';
+            veriAkisiniBaslat();
 
-
-            document
-                .getElementById(
-                    'authModal'
-                )
-                .style.display =
-                    'none';
-
-
-            document
-                .getElementById(
-                    'map'
-                )
-                .style.display =
-                    'block';
-
-
-            document
-                .getElementById(
-                    'searchWrapper'
-                )
-                .style.display =
-                    'flex';
-
+            document.getElementById("loginScreen").style.display = "none";
+            document.getElementById("authModal").style.display = "none";
+            document.getElementById("setupModal").style.display = "none";
+            document.getElementById("map").style.display = "block";
+            document.getElementById("searchWrapper").style.display = "flex";
+            document.getElementById("settingsBtn").style.display = "flex";
 
             setTimeout(
                 () => {
-
                     map.invalidateSize();
-
-                    map.fitBounds(
-                        bounds
-                    );
-
+                    map.fitBounds(bounds);
                 },
                 300
             );
 
+            const duzenleyebilir =
+                userRole === "user" ||
+                userRole === "admin";
 
-            const addBtn =
-                document
-                .getElementById(
-                    'addMarkerBtn'
-                );
-
-
-            const lockBtn =
-                document
-                .getElementById(
-                    'lockBtn'
-                );
-
-
-            const exportBtn =
-                document
-                .getElementById(
-                    'exportBtn'
-                );
-
-
-            if (
-                userRole === 'guest'
-            ) {
-
-                addBtn.style.display =
-                    'none';
-
-                lockBtn.style.display =
-                    'none';
-
-                exportBtn.style.display =
-                    'none';
-
-            }
-
-            else {
-
-                addBtn.style.display =
-                    'flex';
-
-                lockBtn.style.display =
-                    'flex';
-
-                exportBtn.style.display =
-                    'flex';
-
-            }
-
+            ["addMarkerBtn", "lockBtn", "exportBtn"].forEach(id => {
+                document.getElementById(id).style.display =
+                    duzenleyebilir ? "flex" : "none";
+            });
         }
 
 
@@ -3078,11 +3625,11 @@
 
                         <div
                             class="pin-marker ${extraClass}"
-                            data-pin="${safeText(num)}">
+                            data-pin="${escapeHtml(safeText(num))}">
                         </div>
 
                         <div class="pin-number">
-                            ${safeText(num)}
+                            ${escapeHtml(safeText(num))}
                         </div>
 
                     </div>`,
@@ -3234,14 +3781,14 @@
 
 
             const yil =
-                d.yil || 2026;
+                d.yil || YILSIZ_KAYIT_YILI;
 
 
             const durum =
                 d.durum === 'yarim'
                 ? 'YARI'
                 : (
-                    Number(yil) === 2026
+                    Number(yil) === AKTIF_YIL
                     ? 'AKTİF'
                     : 'DEVİR'
                 );
@@ -3368,7 +3915,7 @@
             }
 
             else if (
-                Number(yil) !== 2026
+                Number(yil) !== AKTIF_YIL
             ) {
 
                 status.style.background =
@@ -3405,6 +3952,12 @@
              *
 - Misafir modunda hiç gösterilmez.
              */
+
+            document.getElementById('cardEditButton').style.display =
+                (userRole === 'user' || userRole === 'admin')
+                ? 'block'
+                : 'none';
+
 
             const deleteBtn =
                 document
@@ -3634,11 +4187,11 @@
 
 
             navSubtitle.innerHTML =
-                Number(yilBilgisi) === 2026
+                Number(yilBilgisi) === AKTIF_YIL
                 ?
-                    '<span style="color:#4ade80;font-weight:bold;">● 2026 (Aktif)</span>'
+                    `<span style="color:#4ade80;font-weight:bold;">● ${AKTIF_YIL} (Aktif)</span>`
                 :
-                    `<span style="color:#facc15;font-weight:bold;">● ${safeText(yilBilgisi)} (Devir)</span>`;
+                    `<span style="color:#facc15;font-weight:bold;">● ${escapeHtml(safeText(yilBilgisi))} (Devir)</span>`;
 
 
             document
@@ -3781,7 +4334,7 @@
 
 
             marker.myYear =
-                d.yil || 2026;
+                d.yil || YILSIZ_KAYIT_YILI;
 
 
             /*
@@ -3820,7 +4373,9 @@
                         }
                     )
                     .catch(
-                        () => {
+                        (e) => {
+
+                            bildir(hataMesaji(e), "hata");
 
                             marker.setLatLng(
                                 [
@@ -4447,28 +5002,16 @@
            DELETE GLOBAL
         ========================================================= */
 
-        window.triggerDeleteGlobal =
-            function(key) {
-
-                markerToDelete = {
-
-                    key:
-                        key,
-
-                    marker:
-                        markers[key]
-
-                };
-
-
-                document
-                    .getElementById(
-                        "deleteModal"
-                    )
-                    .style.display =
-                        'flex';
-
+        window.triggerDeleteGlobal = function(key) {
+            markerToDelete = {
+                key: key,
+                marker: markers[key]
             };
+            const m = markers[key];
+            document.getElementById("deleteStackNo").textContent =
+                m ? safeText(m.myTitle) : "";
+            document.getElementById("deleteModal").style.display = "flex";
+        };
 
 
         /* =========================================================
@@ -4507,92 +5050,58 @@
            LOGIN EVENTS
         ========================================================= */
 
-        document
-            .getElementById(
-                'btnGuest'
-            )
-            .addEventListener(
-                'click',
-                () => {
+        document.getElementById("btnGuest").addEventListener("click", () => {
+            userRole = "guest";
+            aktifKullanici = null;
+            initAppLayout();
+        });
 
-                    userRole =
-                        'guest';
+        document.getElementById("btnLogin").addEventListener("click", openAuthModal);
 
-                    initAppLayout();
+        document.getElementById("btnAuthCancel").addEventListener("click", () => {
+            document.getElementById("authModal").style.display = "none";
+        });
 
-                }
-            );
+        document.getElementById("btnAuthLogin").addEventListener("click", attemptLogin);
 
+        document.getElementById("authPassword").addEventListener("keydown", e => {
+            if (e.key === "Enter") {
+                attemptLogin();
+            }
+        });
 
-        document
-            .getElementById(
-                'btnUser'
-            )
-            .addEventListener(
-                'click',
-                () => {
+        document.getElementById("btnSetup").addEventListener("click", () => {
+            document.getElementById("setupError").style.display = "none";
+            document.getElementById("setupModal").style.display = "flex";
+        });
 
-                    openAuthModal(
-                        'user'
-                    );
+        document.getElementById("btnSetupCancel").addEventListener("click", () => {
+            document.getElementById("setupModal").style.display = "none";
+        });
 
-                }
-            );
+        document.getElementById("btnSetupUret").addEventListener("click", () => {
+            const s = rastgeleSifre();
+            ["setupPassword", "setupPassword2"].forEach(id => {
+                const el = document.getElementById(id);
+                el.value = s;
+                el.type = "text";
+            });
+            bildir("Güçlü şifre üretildi. Kopyala ile al ve güvenli bir yere kaydet.");
+        });
 
+        document.getElementById("btnSetupKopyala").addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(deger("setupPassword"));
+                bildir("Şifre panoya kopyalandı.");
+            }
+            catch (e) {
+                bildir("Kopyalanamadı. Şifreyi elle seçip kopyala.", "hata");
+            }
+        });
 
-        document
-            .getElementById(
-                'btnAdmin'
-            )
-            .addEventListener(
-                'click',
-                () => {
+        document.getElementById("btnSetupSave").addEventListener("click", ilkKurulumYap);
 
-                    openAuthModal(
-                        'admin'
-                    );
-
-                }
-            );
-
-
-        document
-            .getElementById(
-                'btnAuthCancel'
-            )
-            .addEventListener(
-                'click',
-                () => {
-
-                    document
-                        .getElementById(
-                            'authModal'
-                        )
-                        .style.display =
-                            'none';
-
-                }
-            );
-
-
-        document
-            .getElementById(
-                'btnAuthLogin'
-            )
-            .addEventListener(
-                'click',
-                attemptLogin
-            );
-
-
-        document
-            .getElementById(
-                'focusBtn'
-            )
-            .addEventListener(
-                'click',
-                toggleFocusMode
-            );
+        document.getElementById("focusBtn").addEventListener("click", toggleFocusMode);
 
 
         /* =========================================================
@@ -5061,226 +5570,237 @@
         );
 
 
-        /* =========================================================
-           FIREBASE CHILD ADDED
-        ========================================================= */
+        /* Veri dinleyicileri giriş ekranında bir mod seçilince başlar. */
+        function veriAkisiniBaslat() {
 
-        onChildAdded(
-            pointsRef,
-            (snap) => {
+            if (veriAkisiBasladi) {
+                return;
+            }
 
-                if (
-                    markers[snap.key]
-                ) {
+            veriAkisiBasladi = true;
 
-                    return;
+            /* =========================================================
+               FIREBASE CHILD ADDED
+            ========================================================= */
 
-                }
+            onChildAdded(
+                pointsRef,
+                (snap) => {
 
+                    if (
+                        markers[snap.key]
+                    ) {
 
-                const data =
-                    snap.val();
+                        return;
 
-
-                const marker =
-                    createMarker(
-                        snap.key,
-                        data
-                    );
+                    }
 
 
-                if (
-                    marker
-                ) {
+                    const data =
+                        snap.val();
 
-                    markers[snap.key] =
-                        marker;
+
+                    const marker =
+                        createMarker(
+                            snap.key,
+                            data
+                        );
 
 
                     if (
-                        !isFocusMode
+                        marker
                     ) {
 
-                        markersCluster
-                            .addLayer(
-                                marker
-                            );
+                        markers[snap.key] =
+                            marker;
+
+
+                        if (
+                            !isFocusMode
+                        ) {
+
+                            markersCluster
+                                .addLayer(
+                                    marker
+                                );
+
+                        }
 
                     }
 
                 }
-
-            }
-        );
+            );
 
 
-        /* =========================================================
-           FIREBASE CHILD CHANGED
-        ========================================================= */
+            /* =========================================================
+               FIREBASE CHILD CHANGED
+            ========================================================= */
 
-        onChildChanged(
-            pointsRef,
-            (snap) => {
+            onChildChanged(
+                pointsRef,
+                (snap) => {
 
-                const marker =
-                    markers[snap.key];
-
-
-                if (
-                    !marker
-                ) {
-
-                    return;
-
-                }
+                    const marker =
+                        markers[snap.key];
 
 
-                const d =
-                    snap.val();
+                    if (
+                        !marker
+                    ) {
+
+                        return;
+
+                    }
 
 
-                const currentLL =
-                    marker.getLatLng();
+                    const d =
+                        snap.val();
 
 
-                if (
-                    Math.abs(
-                        currentLL.lat -
-                        Number(d.lat)
-                    ) >
-                    0.000001
-                    ||
-                    Math.abs(
-                        currentLL.lng -
-                        Number(d.lng)
-                    ) >
-                    0.000001
-                ) {
+                    const currentLL =
+                        marker.getLatLng();
 
-                    marker.setLatLng(
-                        [
-                            Number(d.lat),
+
+                    if (
+                        Math.abs(
+                            currentLL.lat -
+                            Number(d.lat)
+                        ) >
+                        0.000001
+                        ||
+                        Math.abs(
+                            currentLL.lng -
                             Number(d.lng)
-                        ]
-                    );
+                        ) >
+                        0.000001
+                    ) {
 
-                }
-
-
-                /*
-- Başlık veya durum değiştiyse
-- ikonu yenile.
-                 */
-
-                const oldDurum =
-                    marker.stackData?.durum;
-
-
-                if (
-                    marker.myTitle !=
-                        d.title
-                    ||
-                    oldDurum !=
-                        d.durum
-                ) {
-
-                    marker.setIcon(
-                        createNumberIcon(
-                            d.title,
-                            d.durum
-                        )
-                    );
-
-                    marker.myTitle =
-                        d.title;
-
-                }
-
-
-                marker.myYear =
-                    d.yil || 2026;
-
-
-                /*
-- En önemlisi:
-- marker üzerindeki veri de güncelleniyor.
-                 *
-- Böylece pine tıklanınca
-- yeniden Firebase sorgusu
-- yapılmıyor.
-                 */
-
-                marker.stackData =
-                    d;
-
-
-                /*
-- Açık kart bu marker ise
-- kartı canlı güncelle.
-                 */
-
-                if (
-                    selectedStackKey ===
-                    snap.key
-                ) {
-
-                    populateStackCard(
-                        snap.key,
-                        d
-                    );
-
-                }
-
-            }
-        );
-
-
-        /* =========================================================
-           FIREBASE CHILD REMOVED
-        ========================================================= */
-
-        onChildRemoved(
-            pointsRef,
-            (snap) => {
-
-                const marker =
-                    markers[snap.key];
-
-
-                if (
-                    marker
-                ) {
-
-                    markersCluster
-                        .removeLayer(
-                            marker
+                        marker.setLatLng(
+                            [
+                                Number(d.lat),
+                                Number(d.lng)
+                            ]
                         );
 
+                    }
 
-                    delete markers[
-                        snap.key
-                    ];
 
+                    /*
+    - Başlık veya durum değiştiyse
+    - ikonu yenile.
+                     */
+
+                    const oldDurum =
+                        marker.stackData?.durum;
+
+
+                    if (
+                        marker.myTitle !=
+                            d.title
+                        ||
+                        oldDurum !=
+                            d.durum
+                    ) {
+
+                        marker.setIcon(
+                            createNumberIcon(
+                                d.title,
+                                d.durum
+                            )
+                        );
+
+                        marker.myTitle =
+                            d.title;
+
+                    }
+
+
+                    marker.myYear =
+                        d.yil || YILSIZ_KAYIT_YILI;
+
+
+                    /*
+    - En önemlisi:
+    - marker üzerindeki veri de güncelleniyor.
+                     *
+    - Böylece pine tıklanınca
+    - yeniden Firebase sorgusu
+    - yapılmıyor.
+                     */
+
+                    marker.stackData =
+                        d;
+
+
+                    /*
+    - Açık kart bu marker ise
+    - kartı canlı güncelle.
+                     */
 
                     if (
                         selectedStackKey ===
                         snap.key
                     ) {
 
-                        closeStackCard();
-
-                        selectedStackKey =
-                            null;
-
-                        selectedStackData =
-                            null;
+                        populateStackCard(
+                            snap.key,
+                            d
+                        );
 
                     }
 
                 }
+            );
 
-            }
-        );
+
+            /* =========================================================
+               FIREBASE CHILD REMOVED
+            ========================================================= */
+
+            onChildRemoved(
+                pointsRef,
+                (snap) => {
+
+                    const marker =
+                        markers[snap.key];
+
+
+                    if (
+                        marker
+                    ) {
+
+                        markersCluster
+                            .removeLayer(
+                                marker
+                            );
+
+
+                        delete markers[
+                            snap.key
+                        ];
+
+
+                        if (
+                            selectedStackKey ===
+                            snap.key
+                        ) {
+
+                            closeStackCard();
+
+                            selectedStackKey =
+                                null;
+
+                            selectedStackData =
+                                null;
+
+                        }
+
+                    }
+
+                }
+            );
+
+        }
 
 
         /* =========================================================
@@ -5394,125 +5914,66 @@
 
 
         /* =========================================================
-           MARKER NUMBER COMMA
+           İSTİF NUMARASI GİRİŞİ
+           Yalnız harf, rakam ve tire kabul edilir.
         ========================================================= */
 
-        document
-            .getElementById(
-                "markerNumber"
-            )
-            .addEventListener(
-                "input",
-                (e) => {
-
-                    if (
-                        e.target.value.includes(",")
-                    ) {
-
-                        const pos =
-                            e.target.selectionStart;
-
-
-                        e.target.value =
-                            e.target.value
-                            .replace(
-                                /,/g,
-                                "."
-                            );
-
-
-                        if (
-                            pos !== null
-                        ) {
-
-                            e.target
-                                .setSelectionRange(
-                                    pos,
-                                    pos
-                                );
-
-                        }
-
-                    }
-
-                }
-            );
+        document.getElementById("markerNumber").addEventListener("input", e => {
+            const temiz = numaraDuzenle(e.target.value);
+            if (temiz !== e.target.value) {
+                e.target.value = temiz;
+            }
+        });
 
 
         /* =========================================================
            ADD SAVE
         ========================================================= */
 
-        document
-            .getElementById(
-                "btnAddSave"
-            )
-            .addEventListener(
-                "click",
-                () => {
+        document.getElementById("btnAddSave").addEventListener("click", async () => {
 
-                    const val =
-                        document
-                        .getElementById(
-                            "markerNumber"
-                        )
-                        .value
-                        .trim();
+            const val = numaraDuzenle(deger("markerNumber"));
+            const selectedYear = parseInt(deger("markerYear"), 10);
 
+            if (!val) {
+                bildir("İstif numarası girin.", "hata");
+                return;
+            }
+            if (!tempLatLng) {
+                return;
+            }
 
-                    const selectedYear =
-                        document
-                        .getElementById(
-                            "markerYear"
-                        )
-                        .value;
-
-
-                    if (
-                        val &&
-                        tempLatLng
-                    ) {
-
-                        push(
-                            pointsRef,
-                            {
-
-                                lat:
-                                    tempLatLng.lat,
-
-                                lng:
-                                    tempLatLng.lng,
-
-                                title:
-                                    val,
-
-                                yil:
-                                    parseInt(
-                                        selectedYear
-                                    )
-
-                            }
-                        );
-
-
-                        document
-                            .getElementById(
-                                "addModal"
-                            )
-                            .style.display =
-                                'none';
-
-
-                        tempLatLng =
-                            null;
-
-
-                        cancelAddingMode();
-
-                    }
-
-                }
+            const ayniNumara = Object.values(markers).find(
+                m => numaraNormal(m.myTitle) === numaraNormal(val)
             );
+            if (
+                ayniNumara &&
+                !confirm(val + " numaralı istif zaten haritada var. Yine de eklensin mi?")
+            ) {
+                return;
+            }
+
+            const konum = tempLatLng;
+
+            document.getElementById("addModal").style.display = "none";
+            tempLatLng = null;
+            cancelAddingMode();
+
+            try {
+                await push(pointsRef, {
+                    lat: konum.lat,
+                    lng: konum.lng,
+                    title: val,
+                    yil: selectedYear,
+                    ekleyen: aktifKullanici ? aktifKullanici.kullaniciAdi : "",
+                    eklenmeTarihi: Date.now()
+                });
+                bildir("İstif " + val + " eklendi.");
+            }
+            catch (e) {
+                bildir(hataMesaji(e), "hata");
+            }
+        });
 
 
         /* =========================================================
@@ -5543,69 +6004,50 @@
 
         /* =========================================================
            DELETE CONFIRM
+           Silinen istif önce "silinenler" altına kopyalanır;
+           yönetici Ayarlar'dan geri alabilir.
         ========================================================= */
 
-        document
-            .getElementById(
-                "btnDeleteConfirm"
-            )
-            .addEventListener(
-                "click",
-                () => {
-
-                    if (
-                        markerToDelete
-                    ) {
-
-                        remove(
-                            ref(
-                                db,
-                                `points/${markerToDelete.key}`
-                            )
-                        );
+        async function istifSil(key) {
+            const snap = await get(ref(db, "points/" + key));
+            if (!snap.exists()) {
+                return;
+            }
+            const veri = snap.val();
+            await update(ref(db), {
+                ["silinenler/" + key]: {
+                    ...veri,
+                    silen: aktifKullanici ? aktifKullanici.kullaniciAdi : "",
+                    silinmeTarihi: Date.now()
+                },
+                ["points/" + key]: null
+            });
+            return veri;
+        }
 
 
-                        document
-                            .getElementById(
-                                "deleteModal"
-                            )
-                            .style.display =
-                                'none';
+        document.getElementById("btnDeleteConfirm").addEventListener("click", async () => {
+            if (!markerToDelete) {
+                return;
+            }
+            const key = markerToDelete.key;
+            document.getElementById("deleteModal").style.display = "none";
+            markerToDelete = null;
+            closeStackCard();
+            try {
+                const veri = await istifSil(key);
+                bildir("İstif " + safeText(veri && veri.title) + " silindi. Yönetici geri alabilir.");
+            }
+            catch (e) {
+                bildir(hataMesaji(e), "hata");
+            }
+        });
 
 
-                        markerToDelete =
-                            null;
-
-
-                        closeStackCard();
-
-                    }
-
-                }
-            );
-
-
-        document
-            .getElementById(
-                "btnDeleteCancel"
-            )
-            .addEventListener(
-                "click",
-                () => {
-
-                    document
-                        .getElementById(
-                            "deleteModal"
-                        )
-                        .style.display =
-                            'none';
-
-
-                    markerToDelete =
-                        null;
-
-                }
-            );
+        document.getElementById("btnDeleteCancel").addEventListener("click", () => {
+            document.getElementById("deleteModal").style.display = "none";
+            markerToDelete = null;
+        });
 
 
         /* =========================================================
@@ -5700,374 +6142,721 @@
 
         /* =========================================================
            ARAMA
-           
-           ÇOK ÖNEMLİ:
-           
-           Burada artık marker.fire('click')
-           YOK.
-           
-           Yani:
-           
-           Arama → zoom + bounce
-           
-           Arama → KART AÇMAZ.
+           Tam eşleşme yazarken bulunur. Yazma bitince (ya da
+           Enter ile) kısmi eşleşme denenir; sonuç yoksa bildirilir.
+           Arama kart açmaz: zoom + vurgulama yapar.
         ========================================================= */
 
-        document
-            .getElementById(
-                "searchInput"
-            )
-            .addEventListener(
-                "input",
-                (e) => {
-
-                    if (
-                        e.target.value.includes(",")
-                    ) {
-
-                        const pos =
-                            e.target.selectionStart;
-
-
-                        e.target.value =
-                            e.target.value
-                            .replace(
-                                /,/g,
-                                "."
-                            );
-
-
-                        if (
-                            pos !== null
-                        ) {
-
-                            e.target
-                                .setSelectionRange(
-                                    pos,
-                                    pos
-                                );
-
-                        }
-
+        function markerVurgula(marker) {
+            markersCluster.zoomToShowLayer(marker, function() {
+                if (lastActiveMarker && lastActiveMarker !== marker) {
+                    const oldEl = lastActiveMarker.getElement();
+                    if (oldEl) {
+                        oldEl.querySelector(".pin-marker")?.classList.remove("active");
+                        oldEl.querySelector(".pin-number")?.classList.remove("active");
+                        oldEl.querySelector(".pin-wrapper")?.classList.remove("bounce-anim");
                     }
-
-
-                    const val =
-                        e.target.value
-                        .trim();
-
-
-                    if (
-                        val === ""
-                    ) {
-
-                        return;
-
-                    }
-
-
-                    /*
-- Arama sırasında Focus Mode açıksa
-- kapat.
-                     */
-
-                    if (
-                        isFocusMode
-                    ) {
-
-                        toggleFocusMode();
-
-                    }
-
-
-                    /*
-- Açık kart varsa kapat.
-                     *
-- Böylece arama yapınca kart
-- kendiliğinden açılmaz.
-                     */
-
-                    if (
-                        !navigationActive
-                    ) {
-
-                        closeStackCard();
-
-                    }
-
-
-                    /*
-- İstif No eşleşmesi
-                     */
-
-                    for (
-                        let key in markers
-                    ) {
-
-                        const marker =
-                            markers[key];
-
-
-                        if (
-                            marker.myTitle ==
-                            val
-                        ) {
-
-                            /*
-- Cluster içinden markerı
-- görünür hale getir.
-                             */
-
-                            markersCluster
-                                .zoomToShowLayer(
-                                    marker,
-                                    function() {
-
-                                        /*
-- Kart AÇMIYORUZ.
-                                         *
-- Sadece:
-- - aktif yap
-- - bounce yap
-                                         */
-
-                                        if (
-                                            lastActiveMarker &&
-                                            lastActiveMarker !== marker
-                                        ) {
-
-                                            const oldEl =
-                                                lastActiveMarker
-                                                .getElement();
-
-
-                                            if (
-                                                oldEl
-                                            ) {
-
-                                                oldEl
-                                                    .querySelector(
-                                                        '.pin-marker'
-                                                    )
-                                                    ?.classList
-                                                    .remove(
-                                                        'active'
-                                                    );
-
-
-                                                oldEl
-                                                    .querySelector(
-                                                        '.pin-number'
-                                                    )
-                                                    ?.classList
-                                                    .remove(
-                                                        'active'
-                                                    );
-
-
-                                                oldEl
-                                                    .querySelector(
-                                                        '.pin-wrapper'
-                                                    )
-                                                    ?.classList
-                                                    .remove(
-                                                        'bounce-anim'
-                                                    );
-
-                                            }
-
-                                        }
-
-
-                                        const el =
-                                            marker
-                                            .getElement();
-
-
-                                        if (
-                                            el
-                                        ) {
-
-                                            el
-                                                .querySelector(
-                                                    '.pin-marker'
-                                                )
-                                                ?.classList
-                                                .add(
-                                                    'active'
-                                                );
-
-
-                                            el
-                                                .querySelector(
-                                                    '.pin-number'
-                                                )
-                                                ?.classList
-                                                .add(
-                                                    'active'
-                                                );
-
-
-                                            el
-                                                .querySelector(
-                                                    '.pin-wrapper'
-                                                )
-                                                ?.classList
-                                                .add(
-                                                    'bounce-anim'
-                                                );
-
-                                        }
-
-
-                                        lastActiveMarker =
-                                            marker;
-
-
-                                        currentTargetLatLng =
-                                            marker.getLatLng();
-
-
-                                        /*
-- Sadece haritada
-- hedefe odaklan.
-                                         */
-
-                                        map.setView(
-                                            marker.getLatLng(),
-                                            Math.max(
-                                                map.getZoom(),
-                                                18
-                                            ),
-                                            {
-                                                animate:
-                                                    true
-                                            }
-                                        );
-
-                                    }
-                                );
-
-
-                            break;
-
-                        }
-
-                    }
-
                 }
-            );
+                const el = marker.getElement();
+                if (el) {
+                    el.querySelector(".pin-marker")?.classList.add("active");
+                    el.querySelector(".pin-number")?.classList.add("active");
+                    el.querySelector(".pin-wrapper")?.classList.add("bounce-anim");
+                }
+                lastActiveMarker = marker;
+                currentTargetLatLng = marker.getLatLng();
+                map.setView(
+                    marker.getLatLng(),
+                    Math.max(map.getZoom(), 18),
+                    { animate: true }
+                );
+            });
+        }
+
+
+        let aramaZamanlayici = null;
+        let sonAramaHedefi = null;
+
+        function aramaYap(metin, sonHal) {
+            const aranan = numaraNormal(metin);
+            if (!aranan) {
+                sonAramaHedefi = null;
+                return;
+            }
+            const liste = Object.values(markers);
+            const tam = liste.find(m => numaraNormal(m.myTitle) === aranan);
+
+            if (tam) {
+                if (tam === sonAramaHedefi) {
+                    return;
+                }
+                sonAramaHedefi = tam;
+                if (isFocusMode) {
+                    toggleFocusMode();
+                }
+                if (!navigationActive) {
+                    closeStackCard();
+                }
+                markerVurgula(tam);
+                return;
+            }
+
+            sonAramaHedefi = null;
+            if (!sonHal) {
+                return;
+            }
+
+            const kismi = liste.filter(m => numaraNormal(m.myTitle).includes(aranan));
+
+            if (kismi.length === 1) {
+                sonAramaHedefi = kismi[0];
+                if (isFocusMode) {
+                    toggleFocusMode();
+                }
+                if (!navigationActive) {
+                    closeStackCard();
+                }
+                markerVurgula(kismi[0]);
+                return;
+            }
+            if (kismi.length > 1) {
+                const ornek = kismi.slice(0, 6).map(m => m.myTitle).join(", ");
+                bildir(kismi.length + " istif eşleşti: " + ornek + (kismi.length > 6 ? " …" : ""));
+                return;
+            }
+            bildir(metin.trim() + " numaralı istif bulunamadı.", "hata");
+        }
+
+
+        const searchInput = document.getElementById("searchInput");
+
+        searchInput.addEventListener("input", e => {
+            clearTimeout(aramaZamanlayici);
+            const metin = e.target.value;
+            aramaYap(metin, false);
+            aramaZamanlayici = setTimeout(() => aramaYap(metin, true), 1000);
+        });
+
+        searchInput.addEventListener("keydown", e => {
+            if (e.key === "Enter") {
+                clearTimeout(aramaZamanlayici);
+                sonAramaHedefi = null;
+                aramaYap(e.target.value, true);
+                e.target.blur();
+            }
+        });
 
 
         /* =========================================================
            EXPORT
+           Değerler tırnaklanır, formül gibi başlayanlar etkisiz
+           bırakılır; dosya Excel'de Türkçe karakterleri doğru
+           göstersin diye UTF-8 imzasıyla (BOM) yazılır.
         ========================================================= */
 
-        document
-            .getElementById(
-                'exportBtn'
-            )
-            .addEventListener(
-                'click',
-                async () => {
-
-                    try {
-
-                        const snap =
-                            await get(
-                                pointsRef
-                            );
+        function csvHucre(v) {
+            let s = v === undefined || v === null ? "" : String(v);
+            if (/^[=+@\t\r]/.test(s)) {
+                s = "'" + s;
+            }
+            return '"' + s.replace(/"/g, '""') + '"';
+        }
 
 
-                        let csv =
-                            "ID;No;Yil;Lat;Lng;Adet;Hacim;AgacTuru;BoyKalinlik;Sinif;Tarih;UrunCinsi\n";
+        document.getElementById("exportBtn").addEventListener("click", async () => {
+            try {
+                const snap = await get(pointsRef);
+                const satirlar = [
+                    ["ID", "No", "Yil", "Lat", "Lng", "Adet", "Hacim", "AgacTuru", "BoyKalinlik", "Sinif", "Tarih", "UrunCinsi"]
+                        .map(csvHucre).join(";")
+                ];
+                snap.forEach(c => {
+                    const v = c.val() || {};
+                    satirlar.push([
+                        c.key,
+                        v.title,
+                        v.yil || YILSIZ_KAYIT_YILI,
+                        v.lat,
+                        v.lng,
+                        v.adet,
+                        v.hacim,
+                        v.agacTuru,
+                        v.boyKalinlik,
+                        v.sinif,
+                        v.tarih,
+                        v.urunCinsi
+                    ].map(csvHucre).join(";"));
+                });
+                dosyaIndir(
+                    "\uFEFF" + satirlar.join("\r\n") + "\r\n",
+                    "OrmanDepo_Data_" + tarihEtiketi() + ".csv",
+                    "text/csv;charset=utf-8;"
+                );
+            }
+            catch (err) {
+                bildir("Aktarım hatası: " + hataMesaji(err), "hata");
+            }
+        });
 
 
-                        snap.forEach(
-                            c => {
+        /* =========================================================
+           İSTİF BİLGİLERİNİ DÜZENLE
+        ========================================================= */
 
-                                const v =
-                                    c.val();
+        const DUZENLEME_ALANLARI = {
+            duzAgacTuru: "agacTuru",
+            duzUrunCinsi: "urunCinsi",
+            duzAdet: "adet",
+            duzHacim: "hacim",
+            duzSinif: "sinif",
+            duzBoyKalinlik: "boyKalinlik",
+            duzTarih: "tarih"
+        };
 
+        let duzenlenenKey = null;
 
-                                csv +=
-
-                                    `${c.key};` +
-
-                                    `${v.title || ""};` +
-
-                                    `${v.yil || 2026};` +
-
-                                    `${v.lat || ""};` +
-
-                                    `${v.lng || ""};` +
-
-                                    `${v.adet || ""};` +
-
-                                    `${v.hacim || ""};` +
-
-                                    `${v.agacTuru || ""};` +
-
-                                    `${v.boyKalinlik || ""};` +
-
-                                    `${v.sinif || ""};` +
-
-                                    `${v.tarih || ""};` +
-
-                                    `${v.urunCinsi || ""}\n`;
-
-                            }
-                        );
+        function istifDuzenleAc(key) {
+            const m = markers[key];
+            if (!m) {
+                return;
+            }
+            const d = m.stackData || {};
+            duzenlenenKey = key;
+            document.getElementById("duzNumara").value = safeText(d.title, "");
+            Object.entries(DUZENLEME_ALANLARI).forEach(([id, alan]) => {
+                document.getElementById(id).value = safeText(d[alan], "");
+            });
+            document.getElementById("duzDurum").value = d.durum === "yarim" ? "yarim" : "";
+            document.getElementById("editStackModal").style.display = "flex";
+        }
 
 
-                        const blob =
-                            new Blob(
-                                [csv],
-                                {
-                                    type:
-                                        'text/csv;charset=utf-8;'
-                                }
-                            );
+        document.getElementById("duzNumara").addEventListener("input", e => {
+            const temiz = numaraDuzenle(e.target.value);
+            if (temiz !== e.target.value) {
+                e.target.value = temiz;
+            }
+        });
 
 
-                        const link =
-                            document
-                            .createElement(
-                                "a"
-                            );
+        document.getElementById("btnEditStackCancel").addEventListener("click", () => {
+            document.getElementById("editStackModal").style.display = "none";
+            duzenlenenKey = null;
+        });
 
 
-                        link.href =
-                            URL.createObjectURL(
-                                blob
-                            );
+        document.getElementById("btnEditStackSave").addEventListener("click", async () => {
+            if (!duzenlenenKey) {
+                return;
+            }
+            const numara = numaraDuzenle(deger("duzNumara"));
+            if (!numara) {
+                bildir("İstif numarası boş olamaz.", "hata");
+                return;
+            }
+            const degisiklik = {
+                title: numara,
+                durum: deger("duzDurum") || null,
+                guncelleyen: aktifKullanici ? aktifKullanici.kullaniciAdi : "",
+                guncellemeTarihi: Date.now()
+            };
+            Object.entries(DUZENLEME_ALANLARI).forEach(([id, alan]) => {
+                const v = deger(id).trim().slice(0, 60);
+                degisiklik[alan] = v === "" ? null : v;
+            });
+            const key = duzenlenenKey;
+            document.getElementById("editStackModal").style.display = "none";
+            duzenlenenKey = null;
+            try {
+                await update(ref(db, "points/" + key), degisiklik);
+                bildir("İstif " + numara + " güncellendi.");
+            }
+            catch (e) {
+                bildir(hataMesaji(e), "hata");
+            }
+        });
 
 
-                        link.download =
-                            `OrmanDepo_Data_${new Date().toLocaleDateString('tr-TR')}.csv`;
+        document.getElementById("cardEditButton").addEventListener("click", () => {
+            if (selectedStackKey) {
+                istifDuzenleAc(selectedStackKey);
+            }
+        });
 
 
-                        link.click();
+        /* =========================================================
+           AYARLAR: şifre değiştirme, kullanıcı yönetimi,
+           silinen istifler ve yedek
+        ========================================================= */
+
+        function ayarlariAc() {
+            const bilgi = document.getElementById("ayarHesap");
+            const sifreBolum = document.getElementById("ayarSifreBolum");
+            const adminBolum = document.getElementById("ayarAdminBolum");
+            const cikis = document.getElementById("btnCikis");
+
+            if (aktifKullanici) {
+                bilgi.textContent =
+                    "Hesap: " + aktifKullanici.kullaniciAdi + " (" +
+                    (aktifKullanici.rol === "admin" ? "Yönetici" : "Depo kullanıcısı") + ")";
+                sifreBolum.style.display = "block";
+                cikis.textContent = "Çıkış yap";
+            }
+            else {
+                bilgi.textContent = "Misafir olarak görüntülüyorsunuz.";
+                sifreBolum.style.display = "none";
+                cikis.textContent = "Giriş ekranına dön";
+            }
+
+            ["sifreMevcut", "sifreYeni", "sifreYeni2"].forEach(id => {
+                const el = document.getElementById(id);
+                el.value = "";
+                el.type = "password";
+            });
+            document.getElementById("silinenListesi").textContent = "";
+
+            if (aktifKullanici && aktifKullanici.rol === "admin") {
+                adminBolum.style.display = "block";
+                kullanicilariListele();
+            }
+            else {
+                adminBolum.style.display = "none";
+            }
+
+            document.getElementById("settingsModal").style.display = "flex";
+        }
 
 
-                        URL.revokeObjectURL(
-                            link.href
-                        );
+        document.getElementById("settingsBtn").addEventListener("click", ayarlariAc);
 
-                    }
+        document.getElementById("btnSettingsClose").addEventListener("click", () => {
+            document.getElementById("settingsModal").style.display = "none";
+        });
 
-                    catch (err) {
+        document.getElementById("btnCikis").addEventListener("click", async () => {
+            try {
+                await signOut(auth);
+            }
+            catch (e) {}
+            location.reload();
+        });
 
-                        alert(
-                            "Aktarım hatası: " +
-                            err.message
-                        );
 
-                    }
+        /* Kendi şifresini değiştirme */
 
+        document.getElementById("btnSifreUret").addEventListener("click", () => {
+            const s = rastgeleSifre();
+            ["sifreYeni", "sifreYeni2"].forEach(id => {
+                const el = document.getElementById(id);
+                el.value = s;
+                el.type = "text";
+            });
+            bildir("Güçlü şifre üretildi. Kaydetmeden önce bir yere not et.");
+        });
+
+
+        document.getElementById("btnSifreKaydet").addEventListener("click", async () => {
+            const mevcut = deger("sifreMevcut");
+            const yeni = deger("sifreYeni");
+            const yeni2 = deger("sifreYeni2");
+            if (!auth.currentUser) {
+                bildir("Önce giriş yapın.", "hata");
+                return;
+            }
+            if (!mevcut) {
+                bildir("Mevcut şifrenizi girin.", "hata");
+                return;
+            }
+            if (yeni.length < SIFRE_EN_AZ) {
+                bildir("Yeni şifre en az " + SIFRE_EN_AZ + " karakter olmalı.", "hata");
+                return;
+            }
+            if (yeni !== yeni2) {
+                bildir("Yeni şifreler aynı değil.", "hata");
+                return;
+            }
+            const btn = document.getElementById("btnSifreKaydet");
+            btn.disabled = true;
+            try {
+                const kimlik = EmailAuthProvider.credential(auth.currentUser.email, mevcut);
+                await reauthenticateWithCredential(auth.currentUser, kimlik);
+                await updatePassword(auth.currentUser, yeni);
+                ["sifreMevcut", "sifreYeni", "sifreYeni2"].forEach(id => {
+                    document.getElementById(id).value = "";
+                });
+                bildir("Şifreniz değiştirildi.");
+            }
+            catch (e) {
+                bildir(
+                    e && (e.code === "auth/invalid-credential" || e.code === "auth/wrong-password")
+                        ? "Mevcut şifre hatalı."
+                        : hataMesaji(e),
+                    "hata"
+                );
+            }
+            finally {
+                btn.disabled = false;
+            }
+        });
+
+
+        /* Kullanıcı yönetimi (yalnız yönetici) */
+
+        // Yönetici kendi oturumu kapanmadan başka hesap açabilsin diye
+        // ikinci bir Firebase örneği bellekte çalışır.
+        function ikincilAuthAl() {
+            if (!ikincilAuth) {
+                const ikincilApp = initializeApp(firebaseConfig, "kullanici-olusturucu");
+                ikincilAuth = initializeAuth(ikincilApp, {
+                    persistence: inMemoryPersistence
+                });
+            }
+            return ikincilAuth;
+        }
+
+
+        async function hesapOlustur(ad, sifre, ek) {
+            const a = ikincilAuthAl();
+            const cred = await createUserWithEmailAndPassword(a, kullaniciEposta(ad, ek), sifre);
+            const uid = cred.user.uid;
+            await signOut(a);
+            return uid;
+        }
+
+
+        async function kullaniciEkle(ad, rol, sifre) {
+            const varMi = await get(ref(db, "usernames/" + ad));
+            if (varMi.exists()) {
+                throw new Error("Bu kullanıcı adı zaten var.");
+            }
+            let ek = null;
+            let uid;
+            try {
+                uid = await hesapOlustur(ad, sifre, ek);
+            }
+            catch (e) {
+                if (e && e.code === "auth/email-already-in-use") {
+                    ek = Date.now().toString(36);
+                    uid = await hesapOlustur(ad, sifre, ek);
                 }
-            );
+                else {
+                    throw e;
+                }
+            }
+            await update(ref(db), {
+                ["users/" + uid]: {
+                    kullaniciAdi: ad,
+                    rol: rol,
+                    aktif: true,
+                    olusturma: Date.now(),
+                    olusturan: aktifKullanici.kullaniciAdi
+                },
+                ["usernames/" + ad]: {
+                    email: kullaniciEposta(ad, ek),
+                    uid: uid
+                }
+            });
+        }
 
+
+        // Firebase, tarayıcıdan başka birinin şifresini değiştirmeye izin
+        // vermez. Bu yüzden sıfırlamada kullanıcı adı yeni bir hesaba
+        // bağlanır ve eski hesap kapatılır.
+        async function sifreSifirla(eskiUid, ad, rol, yeniSifre) {
+            const ek = Date.now().toString(36);
+            const uid = await hesapOlustur(ad, yeniSifre, ek);
+            await update(ref(db), {
+                ["users/" + uid]: {
+                    kullaniciAdi: ad,
+                    rol: rol,
+                    aktif: true,
+                    olusturma: Date.now(),
+                    olusturan: aktifKullanici.kullaniciAdi
+                },
+                ["usernames/" + ad]: {
+                    email: kullaniciEposta(ad, ek),
+                    uid: uid
+                },
+                ["users/" + eskiUid + "/aktif"]: false,
+                ["users/" + eskiUid + "/eski"]: true
+            });
+        }
+
+
+        function dugme(metin, islem) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = metin;
+            b.addEventListener("click", islem);
+            return b;
+        }
+
+
+        async function kullanicilariListele() {
+            const kutu = document.getElementById("kullaniciListesi");
+            kutu.textContent = "Yükleniyor…";
+            try {
+                const snap = await get(ref(db, "users"));
+                const liste = [];
+                snap.forEach(c => {
+                    const v = c.val() || {};
+                    if (!v.eski) {
+                        liste.push({ uid: c.key, ...v });
+                    }
+                });
+                liste.sort((a, b) => String(a.kullaniciAdi).localeCompare(String(b.kullaniciAdi), "tr"));
+                kutu.textContent = "";
+                if (!liste.length) {
+                    kutu.textContent = "Henüz kullanıcı yok.";
+                    return;
+                }
+                liste.forEach(k => {
+                    const satir = document.createElement("div");
+                    satir.className = "ayar-oge" + (k.aktif ? "" : " pasif");
+
+                    const ad = document.createElement("div");
+                    ad.className = "ad";
+                    ad.textContent = k.kullaniciAdi;
+                    const rozet = document.createElement("span");
+                    rozet.className = "rozet";
+                    rozet.textContent =
+                        " · " + (k.rol === "admin" ? "Yönetici" : "Depo kullanıcısı") +
+                        (k.aktif ? "" : " · pasif");
+                    ad.appendChild(rozet);
+                    satir.appendChild(ad);
+
+                    const kendisi = aktifKullanici && k.uid === aktifKullanici.uid;
+                    if (kendisi) {
+                        const not = document.createElement("span");
+                        not.className = "rozet";
+                        not.textContent = "Bu sizsiniz. Şifrenizi yukarıdan değiştirin.";
+                        satir.appendChild(not);
+                    }
+                    else {
+                        satir.appendChild(dugme("Şifre sıfırla", async () => {
+                            const yeni = prompt(
+                                k.kullaniciAdi + " için yeni şifre (en az " + SIFRE_EN_AZ +
+                                " karakter). Önerilen güçlü şifre yazılı; istersen değiştir:",
+                                rastgeleSifre()
+                            );
+                            if (yeni === null) {
+                                return;
+                            }
+                            if (yeni.length < SIFRE_EN_AZ) {
+                                bildir("Şifre en az " + SIFRE_EN_AZ + " karakter olmalı.", "hata");
+                                return;
+                            }
+                            try {
+                                await sifreSifirla(k.uid, k.kullaniciAdi, k.rol, yeni);
+                                alert(
+                                    k.kullaniciAdi + " için yeni şifre:\n\n" + yeni +
+                                    "\n\nBu şifreyi kullanıcıya kendin ilet."
+                                );
+                                kullanicilariListele();
+                            }
+                            catch (e) {
+                                bildir(hataMesaji(e), "hata");
+                            }
+                        }));
+                        satir.appendChild(dugme(k.aktif ? "Pasif yap" : "Aktif yap", async () => {
+                            try {
+                                await update(ref(db, "users/" + k.uid), { aktif: !k.aktif });
+                                kullanicilariListele();
+                            }
+                            catch (e) {
+                                bildir(hataMesaji(e), "hata");
+                            }
+                        }));
+                        satir.appendChild(dugme(k.rol === "admin" ? "Depo kullanıcısı yap" : "Yönetici yap", async () => {
+                            try {
+                                await update(ref(db, "users/" + k.uid), {
+                                    rol: k.rol === "admin" ? "user" : "admin"
+                                });
+                                kullanicilariListele();
+                            }
+                            catch (e) {
+                                bildir(hataMesaji(e), "hata");
+                            }
+                        }));
+                    }
+                    kutu.appendChild(satir);
+                });
+            }
+            catch (e) {
+                kutu.textContent = hataMesaji(e);
+            }
+        }
+
+
+        document.getElementById("btnYeniSifreUret").addEventListener("click", () => {
+            document.getElementById("yeniKullaniciSifre").value = rastgeleSifre();
+        });
+
+
+        document.getElementById("btnKullaniciEkle").addEventListener("click", async () => {
+            const ad = kullaniciAdiDuzenle(deger("yeniKullaniciAdi"));
+            const rol = deger("yeniKullaniciRol") === "admin" ? "admin" : "user";
+            const sifre = deger("yeniKullaniciSifre");
+            if (ad.length < 3) {
+                bildir("Kullanıcı adı en az 3 harf ya da rakam olmalı.", "hata");
+                return;
+            }
+            if (sifre.length < SIFRE_EN_AZ) {
+                bildir("Şifre en az " + SIFRE_EN_AZ + " karakter olmalı.", "hata");
+                return;
+            }
+            const btn = document.getElementById("btnKullaniciEkle");
+            btn.disabled = true;
+            try {
+                await kullaniciEkle(ad, rol, sifre);
+                document.getElementById("yeniKullaniciAdi").value = "";
+                document.getElementById("yeniKullaniciSifre").value = "";
+                bildir(ad + " eklendi. Kullanıcı adını ve şifreyi kendisine ilet.");
+                kullanicilariListele();
+            }
+            catch (e) {
+                bildir(e && e.code ? hataMesaji(e) : String(e.message || e), "hata");
+            }
+            finally {
+                btn.disabled = false;
+            }
+        });
+
+
+        /* Yedek ve silinen istifler (yalnız yönetici) */
+
+        document.getElementById("btnYedekIndir").addEventListener("click", async () => {
+            try {
+                const [p, s] = await Promise.all([
+                    get(ref(db, "points")),
+                    get(ref(db, "silinenler"))
+                ]);
+                const veri = {
+                    yedekTarihi: new Date().toISOString(),
+                    points: p.val() || {},
+                    silinenler: s.val() || {}
+                };
+                dosyaIndir(
+                    JSON.stringify(veri, null, 2),
+                    "haritapp-yedek-" + tarihEtiketi() + ".json",
+                    "application/json"
+                );
+                bildir("Yedek indirildi.");
+            }
+            catch (e) {
+                bildir(hataMesaji(e), "hata");
+            }
+        });
+
+
+        document.getElementById("btnSilinenleriGoster").addEventListener("click", async () => {
+            const kutu = document.getElementById("silinenListesi");
+            kutu.textContent = "Yükleniyor…";
+            try {
+                const snap = await get(ref(db, "silinenler"));
+                const liste = [];
+                snap.forEach(c => {
+                    liste.push({ key: c.key, ...(c.val() || {}) });
+                });
+                liste.sort((a, b) => (b.silinmeTarihi || 0) - (a.silinmeTarihi || 0));
+                kutu.textContent = "";
+                if (!liste.length) {
+                    kutu.textContent = "Silinen istif yok.";
+                    return;
+                }
+                liste.slice(0, 50).forEach(k => {
+                    const satir = document.createElement("div");
+                    satir.className = "ayar-oge";
+                    const ad = document.createElement("div");
+                    ad.className = "ad";
+                    ad.textContent = "İstif " + safeText(k.title);
+                    const rozet = document.createElement("span");
+                    rozet.className = "rozet";
+                    rozet.textContent =
+                        " · " + (k.silinmeTarihi ? new Date(k.silinmeTarihi).toLocaleString("tr-TR") : "") +
+                        (k.silen ? " · " + k.silen : "");
+                    ad.appendChild(rozet);
+                    satir.appendChild(ad);
+                    satir.appendChild(dugme("Geri al", async () => {
+                        const kayit = { ...k };
+                        delete kayit.key;
+                        delete kayit.silen;
+                        delete kayit.silinmeTarihi;
+                        try {
+                            await update(ref(db), {
+                                ["points/" + k.key]: kayit,
+                                ["silinenler/" + k.key]: null
+                            });
+                            satir.remove();
+                            bildir("İstif " + safeText(k.title) + " geri alındı.");
+                        }
+                        catch (e) {
+                            bildir(hataMesaji(e), "hata");
+                        }
+                    }));
+                    kutu.appendChild(satir);
+                });
+            }
+            catch (e) {
+                kutu.textContent = hataMesaji(e);
+            }
+        });
+
+
+        /* =========================================================
+           BAŞLANGIÇ
+        ========================================================= */
+
+        function yilSecenekleriniDoldur() {
+            const enEski = Math.min(AKTIF_YIL - 2, YILSIZ_KAYIT_YILI - 1);
+            ["markerYear", "editMarkerYear"].forEach(id => {
+                const sel = document.getElementById(id);
+                sel.textContent = "";
+                for (let y = AKTIF_YIL; y >= enEski; y--) {
+                    const o = document.createElement("option");
+                    o.value = String(y);
+                    o.textContent = y + (y === AKTIF_YIL ? " (Aktif)" : " (Devir)");
+                    sel.appendChild(o);
+                }
+            });
+        }
+
+        yilSecenekleriniDoldur();
+
+
+        // Henüz yönetici yoksa "İlk Kurulum" düğmesi görünür.
+        adminVarMi()
+            .then(varMi => {
+                document.getElementById("btnSetup").style.display = varMi ? "none" : "flex";
+            })
+            .catch(() => {});
+
+
+        // Telefonda her seferinde şifre sorulmasın: açık oturum varsa
+        // giriş ekranı atlanır.
+        onAuthStateChanged(auth, async user => {
+            if (!user || girisIslemi || aktifKullanici) {
+                return;
+            }
+            try {
+                const k = await rolYukle(user);
+                if (!k) {
+                    await signOut(auth);
+                    return;
+                }
+                if (document.getElementById("loginScreen").style.display !== "none") {
+                    girisiTamamla(k);
+                }
+                else if (userRole === "guest") {
+                    aktifKullanici = null;
+                }
+            }
+            catch (e) {}
+        });
+
+
+        // Harita resmin dışına fazla kaymasın.
+        map.setMaxBounds(bounds.pad(0.5));
 
     </script>
 

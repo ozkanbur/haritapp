@@ -1,0 +1,43 @@
+{
+  "rules": {
+    "meta": {
+      ".read": true,
+      "adminUid": {
+        ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+      }
+    },
+    "usernames": {
+      "$ad": {
+        ".read": true,
+        ".write": "auth != null && ((root.child('users').child(auth.uid).child('rol').val() === 'admin' && root.child('users').child(auth.uid).child('aktif').val() === true) || !root.child('meta/adminUid').exists())",
+        ".validate": "newData.hasChildren(['email', 'uid'])"
+      }
+    },
+    "users": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('rol').val() === 'admin'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && ((root.child('users').child(auth.uid).child('rol').val() === 'admin' && root.child('users').child(auth.uid).child('aktif').val() === true) || (!root.child('meta/adminUid').exists() && auth.uid === $uid))",
+        ".validate": "newData.hasChildren(['kullaniciAdi', 'rol', 'aktif'])",
+        "rol": { ".validate": "newData.val() === 'admin' || newData.val() === 'user'" },
+        "aktif": { ".validate": "newData.isBoolean()" }
+      }
+    },
+    "points": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('aktif').val() === true",
+        "title": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20 && !newData.val().contains('<') && !newData.val().contains('>')" },
+        "lat": { ".validate": "newData.isNumber()" },
+        "lng": { ".validate": "newData.isNumber()" },
+        "yil": { ".validate": "newData.isNumber() && newData.val() >= 2000 && newData.val() <= 2100" }
+      }
+    },
+    "silinenler": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('rol').val() === 'admin'",
+      "$id": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('aktif').val() === true"
+      }
+    }
+  }
+}
