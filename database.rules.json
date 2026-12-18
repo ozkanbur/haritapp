@@ -4,6 +4,10 @@
       ".read": true,
       "adminUid": {
         ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+      },
+      "sonYedek": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('rol').val() === 'admin' && root.child('users').child(auth.uid).child('aktif').val() === true",
+        ".validate": "newData.isNumber()"
       }
     },
     "usernames": {

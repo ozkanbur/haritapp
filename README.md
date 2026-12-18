@@ -10,3 +10,13 @@ https://ozkanbur.github.io/haritapp/
   Realtime Database > Kurallar bölümüne yapıştırılıp yayınlanmalıdır.
 - Yönetici şifresi unutulursa: Firebase konsolunda `meta/adminUid` silinir,
   "İlk Kurulum" yeniden görünür.
+
+## v9 (18 Aralık 2026)
+
+- Açık tema, güneş altında okunur ve tek elle kullanılır arayüz.
+- Depo artık harita.jpg yerine vektör planla, gerçek koordinatlarıyla çizilir
+  (`depo-plani-veri.js`, `depo-plani-katman.js`). Plan yüklenemezse harita.jpg gösterilir.
+- `depo-plani.html`: depo planını ayrıca incelemek için sayfa (arama, sektörler, gece/gündüz).
+- Son yedek tarihi `meta/sonYedek` alanına yazılır. Bunun için `database.rules.json`
+  güncellendi; Firebase konsolunda kurallar yeniden yayınlanmalıdır. Yayınlanmazsa tarih
+  yalnızca telefonda tutulur, uygulama yine çalışır.
